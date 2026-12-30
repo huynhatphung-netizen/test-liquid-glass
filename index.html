@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Apple Liquid Glass True Lens</title>
+<title>Apple Liquid Glass Single Lens</title>
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; }
 
@@ -18,18 +18,9 @@
     user-select: none;
   }
 
-  /* Vùng chứa toàn bộ cảnh để thấu kính bẻ cong đồng bộ cả nền + chữ + icon */
-  .scene {
-    position: relative;
-    width: 100vw;
-    height: 100vh;
-    display: grid;
-    place-items: center;
-  }
-
   /* Nền sóng vàng - xanh rêu */
   .abstract-bg {
-    position: absolute;
+    position: fixed;
     inset: -10%;
     z-index: 0;
     background:
@@ -60,20 +51,14 @@
     border: 1px solid rgba(255, 255, 255, 0.16);
   }
 
-  /* Vùng bị khúc xạ trực tiếp bởi thấu kính (bao gồm nền dock + chữ + icon -> KHÔNG BAO GIỜ NHÂN ĐÔI) */
-  .refracted-stage {
-    position: relative;
-    z-index: 2;
-    filter: url(#true-liquid-lens);
-  }
-
-  /* Thanh Dock trong suốt */
+  /* Khung thanh Dock cố định (KHÔNG bị filter làm méo khung viền nữa) */
   .liquid-dock {
     position: relative;
-    display: flex;
-    align-items: center;
+    z-index: 5;
     padding: 8px 14px;
     border-radius: 999px;
+    cursor: grab;
+    touch-action: none;
 
     background: linear-gradient(
       180deg,
@@ -81,8 +66,8 @@
       rgba(255, 255, 255, 0.03) 50%,
       rgba(255, 255, 255, 0.09) 100%
     );
-    backdrop-filter: blur(12px) saturate(145%);
-    -webkit-backdrop-filter: blur(12px) saturate(145%);
+    backdrop-filter: blur(14px) saturate(145%);
+    -webkit-backdrop-filter: blur(14px) saturate(145%);
 
     box-shadow:
       0 22px 45px rgba(0, 0, 0, 0.45),
@@ -90,6 +75,19 @@
       inset 0 -1px 1.5px rgba(255, 255, 255, 0.25),
       inset 1.5px 0 2px rgba(255, 255, 255, 0.35),
       inset -1.5px 0 2px rgba(255, 255, 255, 0.35);
+  }
+
+  .liquid-dock:active {
+    cursor: grabbing;
+  }
+
+  /* CHỈ lớp chứa chữ & icon mới đi qua thấu kính SVG -> 1 lớp duy nhất, không lệch viền */
+  .items-layer {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    filter: url(#single-lens-filter);
   }
 
   .nav-item {
@@ -104,6 +102,7 @@
     font-size: 13px;
     font-weight: 500;
     letter-spacing: -0.01em;
+    pointer-events: none;
     transition: color 0.2s ease;
   }
 
@@ -121,40 +120,28 @@
     color: #ffffff;
   }
 
-  /* Lớp tương tác + Vỏ thủy tinh của giọt nước (không dùng backdrop-filter displacement nên không tạo bóng đôi) */
-  .interaction-layer {
-    position: absolute;
-    inset: 0;
-    z-index: 5;
-    border-radius: 999px;
-    cursor: grab;
-    touch-action: none;
-  }
-  .interaction-layer:active {
-    cursor: grabbing;
-  }
-
-  .glass-shell {
+  /* 1 Giọt nước thấu kính duy nhất di chuyển theo chuột & phóng to khi ấn */
+  .glass-lens {
     position: absolute;
     top: 50%;
     left: 0;
+    z-index: 3;
     border-radius: 999px;
     pointer-events: none;
 
-    /* Phản chiếu ánh sáng bề mặt giọt nước + viền tán sắc cầu vồng */
     background: radial-gradient(
       circle at 32% 24%,
       rgba(255, 255, 255, 0.24) 0%,
-      rgba(255, 255, 255, 0.03) 55%,
+      rgba(255, 255, 255, 0.02) 56%,
       rgba(255, 255, 255, 0.14) 100%
     );
 
     box-shadow:
-      0 14px 30px rgba(0, 0, 0, 0.35),
+      0 14px 30px rgba(0, 0, 0, 0.32),
       inset 0 1.5px 1.5px rgba(255, 255, 255, 0.9),
       inset 0 -1.5px 1.5px rgba(255, 255, 255, 0.55),
-      inset 2px 0 2.5px rgba(105, 210, 255, 0.7),
-      inset -2px 0 2.5px rgba(255, 165, 105, 0.7);
+      inset 2px 0 2.5px rgba(105, 210, 255, 0.72),
+      inset -2px 0 2.5px rgba(255, 165, 105, 0.72);
 
     will-change: transform, width, height;
   }
@@ -162,107 +149,95 @@
 </head>
 <body>
 
-  <div class="hint">Nhấn giữ chuột vào thanh menu và kéo qua lại</div>
+  <div class="hint">Ấn giữ chuột vào thanh menu để phóng to giọt nước và kéo qua lại</div>
 
-  <!-- Bộ lọc SVG bẻ cong trực tiếp bề mặt menu + chữ + icon -->
+  <!-- Bộ lọc tọa độ pixel chính xác (userSpaceOnUse) chỉ áp lên chữ & icon -->
   <svg width="0" height="0" style="position:fixed;pointer-events:none">
     <defs>
-      <filter id="true-liquid-lens" x="-25%" y="-40%" width="150%" height="180%" color-interpolation-filters="sRGB">
-        <feImage id="dynamic-lens-map" x="0" y="0" width="100%" height="100%" preserveAspectRatio="none" result="map" />
-        <feDisplacementMap id="dynamic-displace" in="SourceGraphic" in2="map" scale="26" xChannelSelector="R" yChannelSelector="G" />
+      <filter id="single-lens-filter" filterUnits="userSpaceOnUse" primitiveUnits="userSpaceOnUse" x="0" y="-30" width="384" height="128" color-interpolation-filters="sRGB">
+        <feImage id="lens-map-img" x="0" y="-30" width="384" height="128" preserveAspectRatio="none" result="map" />
+        <feDisplacementMap id="lens-displace" in="SourceGraphic" in2="map" scale="16" xChannelSelector="R" yChannelSelector="G" />
       </filter>
     </defs>
   </svg>
 
-  <div class="scene">
-    <div class="abstract-bg"></div>
+  <nav class="liquid-dock" id="dock">
+    <div class="glass-lens" id="lens"></div>
 
-    <div style="position:relative;">
-      <!-- Toàn bộ phần tử bên trong được uốn cong 1 lần duy nhất -> chữ & icon méo tự nhiên, 0 bóng đôi -->
-      <div class="refracted-stage" id="stage">
-        <nav class="liquid-dock" id="dock">
-          <div class="nav-item" data-index="0">
-            <svg viewBox="0 0 24 24"><path d="M3 10.5L12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1v-9.5z"/></svg>
-            <span>Home</span>
-          </div>
-
-          <div class="nav-item" data-index="1">
-            <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
-            <span>Search</span>
-          </div>
-
-          <div class="nav-item active" data-index="2">
-            <svg viewBox="0 0 24 24"><path d="M12 20.5s-7-4.5-9-9.2C1.4 7.6 4.2 4.5 7.5 4.5c2 0 3.6 1 4.5 2.5.9-1.5 2.5-2.5 4.5-2.5 3.3 0 6.1 3.1 4.5 6.8-2 4.7-9 9.2-9 9.2z"/></svg>
-            <span>Save</span>
-          </div>
-
-          <div class="nav-item" data-index="3">
-            <svg viewBox="0 0 24 24"><polygon points="12 3 21 8 12 13 3 8 12 3"/><polyline points="3 12.5 12 17.5 21 12.5"/><polyline points="3 17 12 22 21 17"/></svg>
-            <span>Library</span>
-          </div>
-        </nav>
+    <div class="items-layer" id="itemsLayer">
+      <div class="nav-item" data-index="0">
+        <svg viewBox="0 0 24 24"><path d="M3 10.5L12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1v-9.5z"/></svg>
+        <span>Home</span>
       </div>
 
-      <!-- Lớp bắt chuột + vỏ giọt nước phát sáng -->
-      <div class="interaction-layer" id="touchArea">
-        <div class="glass-shell" id="shell"></div>
+      <div class="nav-item" data-index="1">
+        <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+        <span>Search</span>
+      </div>
+
+      <div class="nav-item active" data-index="2">
+        <svg viewBox="0 0 24 24"><path d="M12 20.5s-7-4.5-9-9.2C1.4 7.6 4.2 4.5 7.5 4.5c2 0 3.6 1 4.5 2.5.9-1.5 2.5-2.5 4.5-2.5 3.3 0 6.1 3.1 4.5 6.8-2 4.7-9 9.2-9 9.2z"/></svg>
+        <span>Save</span>
+      </div>
+
+      <div class="nav-item" data-index="3">
+        <svg viewBox="0 0 24 24"><polygon points="12 3 21 8 12 13 3 8 12 3"/><polyline points="3 12.5 12 17.5 21 12.5"/><polyline points="3 17 12 22 21 17"/></svg>
+        <span>Library</span>
       </div>
     </div>
-  </div>
+  </nav>
 
 <script>
   const dock = document.getElementById('dock');
-  const touchArea = document.getElementById('touchArea');
-  const shell = document.getElementById('shell');
+  const itemsLayer = document.getElementById('itemsLayer');
+  const lens = document.getElementById('lens');
   const items = [...dock.querySelectorAll('.nav-item')];
-  const mapImg = document.getElementById('dynamic-lens-map');
-  const displaceNode = document.getElementById('dynamic-displace');
+  const filterNode = document.getElementById('single-lens-filter');
+  const mapImgNode = document.getElementById('lens-map-img');
+  const displaceNode = document.getElementById('lens-displace');
 
-  // Canvas offscreen để vẽ bản đồ thấu kính theo vị trí giọt nước theo thời gian thực
   const mapCanvas = document.createElement('canvas');
   const mapCtx = mapCanvas.getContext('2d');
 
-  // Vẽ sẵn 1 mẫu giọt nước (sprite) để ghép cực nhanh 60fps
+  // Tạo mẫu thấu kính lồi mượt (phóng đại & uốn cong chữ liền mạch, không làm đứt nét chữ)
   const stampCanvas = document.createElement('canvas');
   const stampCtx = stampCanvas.getContext('2d');
 
-  function prepareLensStamp(w, h) {
+  function buildSmoothLensStamp(w, h) {
     stampCanvas.width = w;
     stampCanvas.height = h;
     const img = stampCtx.createImageData(w, h);
     const r = h / 2;
-    const bezel = 24;
 
     for (let y = 0; y < h; y++) {
       for (let x = 0; x < w; x++) {
+        // Khoảng cách chuẩn hóa trong hình viên thuốc (0 ở tâm -> 1 ở mép)
         const cx = Math.max(r, Math.min(w - r, x));
         const dx = x - cx;
         const dy = y - r;
         const dist = Math.hypot(dx, dy);
-        const edge = r - dist;
+        const t = dist / r; // 0 = tâm giọt nước, 1 = viền giọt nước
 
         let nx = 0, ny = 0, alpha = 0;
 
-        if (edge > 0) {
-          alpha = Math.min(1, edge / 3); // Khử răng cưa mép giọt nước
+        if (t < 1) {
+          // Làm mờ biên cực mịn để chữ đi qua viền không bị gãy khúc
+          alpha = Math.min(1, (1 - t) * 8);
 
-          // 1. Vùng giữa: Thấu kính lồi phóng đại chữ & icon mượt mà
-          const normX = (x - w / 2) / (w / 2);
-          const normY = (y - h / 2) / (h / 2);
-          nx = normX * 0.28;
-          ny = normY * 0.28;
+          // Đường cong thấu kính lồi hình chuông (Bell curve):
+          // Phóng đại ở giữa và uốn cong mềm ở gần viền, về 0 tại đúng mép
+          const bell = Math.sin(t * Math.PI);
+          const dirX = dist > 0 ? dx / dist : 0;
+          const dirY = dist > 0 ? dy / dist : 0;
 
-          // 2. Vùng viền: Bẻ gập ánh sáng mạnh đặc trưng của giọt chất lỏng Apple
-          if (edge < bezel && dist > 0) {
-            const rimFactor = Math.pow(1 - edge / bezel, 1.85);
-            nx += (dx / dist) * rimFactor * 0.92;
-            ny += (dy / dist) * rimFactor * 0.92;
-          }
+          // Hướng vector ra ngoài để feDisplacementMap lấy pixel gần tâm hơn -> tạo hiệu ứng phóng to (magnify)
+          nx = dirX * bell * 0.75;
+          ny = dirY * bell * 0.75;
         }
 
         const i = (y * w + x) * 4;
-        img.data[i]     = Math.max(0, Math.min(255, 128 + nx * 127));
-        img.data[i + 1] = Math.max(0, Math.min(255, 128 + ny * 127));
+        img.data[i]     = Math.round(128 + nx * 127);
+        img.data[i + 1] = Math.round(128 + ny * 127);
         img.data[i + 2] = 128;
         img.data[i + 3] = Math.round(alpha * 255);
       }
@@ -273,15 +248,17 @@
   let isPressed = false;
   let activeIndex = 2;
 
+  // Vị trí tâm X tính theo itemsLayer
   let curX = 0, targetX = 0, velX = 0;
   let curW = 94, targetW = 94, velW = 0;
   let curH = 66, targetH = 66, velH = 0;
-  let curScale = 12, targetScale = 12;
+  let curScale = 8, targetScale = 8;
+
+  const PAD_X = 14; // Khớp padding-left của .liquid-dock
+  const PAD_Y = 30; // Vùng đệm trên/dưới cho filter khi giọt nước phình to
 
   function getItemCenterX(index) {
-    const dockRect = dock.getBoundingClientRect();
-    const itemRect = items[index].getBoundingClientRect();
-    return (itemRect.left - dockRect.left) + itemRect.width / 2;
+    return items[index].offsetLeft + items[index].offsetWidth / 2;
   }
 
   function snapToItem(index, immediate = false) {
@@ -289,7 +266,7 @@
     targetX = getItemCenterX(index);
     targetW = 94;
     targetH = 66;
-    targetScale = 12;
+    targetScale = 7; // Lúc nghỉ phóng đại nhẹ cho tinh tế
     items.forEach((el, idx) => el.classList.toggle('active', idx === index));
     if (immediate) {
       curX = targetX;
@@ -300,14 +277,14 @@
   }
 
   function updateFromPointer(clientX) {
-    const dockRect = dock.getBoundingClientRect();
-    const relX = clientX - dockRect.left;
-    targetX = Math.max(48, Math.min(dockRect.width - 48, relX));
+    const layerRect = itemsLayer.getBoundingClientRect();
+    const relX = clientX - layerRect.left;
+    targetX = Math.max(36, Math.min(layerRect.width - 36, relX));
 
-    // Khi ấn chuột -> giọt nước nở to vượt mép thanh menu & tăng cường độ khúc xạ chữ/icon
-    targetW = 126;
+    // Ấn chuột -> giọt nước phình to ra (128x104) & uốn cong chữ/icon rõ rệt
+    targetW = 128;
     targetH = 104;
-    targetScale = 30;
+    targetScale = 19;
 
     let closest = 0, minDist = Infinity;
     items.forEach((_, idx) => {
@@ -318,13 +295,13 @@
     items.forEach((el, idx) => el.classList.toggle('active', idx === closest));
   }
 
-  touchArea.addEventListener('pointerdown', (e) => {
+  dock.addEventListener('pointerdown', (e) => {
     isPressed = true;
-    touchArea.setPointerCapture(e.pointerId);
+    dock.setPointerCapture(e.pointerId);
     updateFromPointer(e.clientX);
   });
 
-  touchArea.addEventListener('pointermove', (e) => {
+  dock.addEventListener('pointermove', (e) => {
     if (!isPressed) return;
     updateFromPointer(e.clientX);
   });
@@ -335,32 +312,38 @@
     snapToItem(activeIndex);
   };
 
-  touchArea.addEventListener('pointerup', releasePointer);
-  touchArea.addEventListener('pointercancel', releasePointer);
+  dock.addEventListener('pointerup', releasePointer);
+  dock.addEventListener('pointercancel', releasePointer);
 
-  // Đồng bộ kích thước bản đồ SVG theo vùng filter (-25% X, -40% Y, 150% W, 180% H)
-  function syncMapCanvasSize() {
-    const rect = dock.getBoundingClientRect();
-    mapCanvas.width = Math.round(rect.width * 1.5);
-    mapCanvas.height = Math.round(rect.height * 1.8);
+  function syncFilterGeometry() {
+    const w = itemsLayer.offsetWidth;
+    const h = itemsLayer.offsetHeight;
+    const totalH = h + PAD_Y * 2;
+
+    filterNode.setAttribute('x', 0);
+    filterNode.setAttribute('y', -PAD_Y);
+    filterNode.setAttribute('width', w);
+    filterNode.setAttribute('height', totalH);
+
+    mapImgNode.setAttribute('x', 0);
+    mapImgNode.setAttribute('y', -PAD_Y);
+    mapImgNode.setAttribute('width', w);
+    mapImgNode.setAttribute('height', totalH);
+
+    mapCanvas.width = w;
+    mapCanvas.height = totalH;
   }
 
-  function renderRefractionFrame() {
-    const dockW = dock.offsetWidth;
-    const dockH = dock.offsetHeight;
-    const padX = dockW * 0.25;
-    const padY = dockH * 0.40;
-
-    // Đổ nền trung tính rgb(128, 128, 128) = không bẻ cong những vùng nằm ngoài giọt nước
+  function renderLensMap() {
+    const h = itemsLayer.offsetHeight;
     mapCtx.fillStyle = 'rgb(128, 128, 128)';
     mapCtx.fillRect(0, 0, mapCanvas.width, mapCanvas.height);
 
-    // Vẽ giọt nước thấu kính đúng tọa độ hiện tại
-    const drawX = padX + curX - curW / 2;
-    const drawY = padY + dockH / 2 - curH / 2;
+    const drawX = curX - curW / 2;
+    const drawY = PAD_Y + h / 2 - curH / 2;
     mapCtx.drawImage(stampCanvas, drawX, drawY, curW, curH);
 
-    mapImg.setAttribute('href', mapCanvas.toDataURL());
+    mapImgNode.setAttribute('href', mapCanvas.toDataURL());
   }
 
   function animate() {
@@ -382,21 +365,21 @@
     const stretchX = 1 + Math.min(Math.abs(velX) * 0.012, 0.18);
     const squashY  = 1 - Math.min(Math.abs(velX) * 0.006, 0.09);
 
-    shell.style.width = `${curW}px`;
-    shell.style.height = `${curH}px`;
-    shell.style.transform = `translate3d(${curX - curW / 2}px, -50%, 0) scale(${stretchX}, ${squashY})`;
+    lens.style.width = `${curW}px`;
+    lens.style.height = `${curH}px`;
+    lens.style.transform = `translate3d(${PAD_X + curX - curW / 2}px, -50%, 0) scale(${stretchX}, ${squashY})`;
 
-    renderRefractionFrame();
+    renderLensMap();
     requestAnimationFrame(animate);
   }
 
   window.addEventListener('resize', () => {
-    syncMapCanvasSize();
+    syncFilterGeometry();
     snapToItem(activeIndex, true);
   });
 
-  prepareLensStamp(180, 150);
-  syncMapCanvasSize();
+  buildSmoothLensStamp(200, 160);
+  syncFilterGeometry();
   snapToItem(2, true);
   animate();
 </script>
