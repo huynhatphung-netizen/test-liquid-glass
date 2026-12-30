@@ -1,15 +1,15 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="vi">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Liquid Glass Volume Slider</title>
+    <title>Liquid Glass Navbar — Drag & Follow</title>
     <style>
         * {
             margin: 0;
             padding: 0;
             box-sizing: border-box;
-            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', sans-serif;
         }
 
         body {
@@ -17,189 +17,257 @@
             display: flex;
             align-items: center;
             justify-content: center;
-            background: linear-gradient(135deg, #2c3e50, #34495e);
-            background-image: url('https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=1200');
-            background-size: cover;
-            background-position: center;
+            background: linear-gradient(135deg, #1a1a2e, #2d1f3d, #1a2f2e);
+            background-size: 400% 400%;
+            animation: bgWave 8s ease-in-out infinite;
+            overflow: hidden;
         }
 
-        .slider-container {
+        @keyframes bgWave {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        /* ===== NỀN THANH ĐIỀU HƯỚNG ===== */
+        .nav-bar {
             position: relative;
             display: flex;
             align-items: center;
-            gap: 16px;
-        }
-
-        /* Main Glass Track */
-        .glass-track {
-            position: relative;
-            width: 360px;
-            height: 72px;
-            background: rgba(255, 255, 255, 0.08);
-            border-radius: 36px;
-            border: 1px solid rgba(255, 255, 255, 0.15);
+            background: rgba(255, 255, 255, 0.04);
+            border-radius: 999px;
+            padding: 6px 8px;
+            border: 1px solid rgba(255, 255, 255, 0.08);
             box-shadow: 
-                0 8px 32px rgba(0, 0, 0, 0.2),
-                inset 0 1px 0 rgba(255, 255, 255, 0.15);
-            backdrop-filter: blur(24px);
-            -webkit-backdrop-filter: blur(24px);
-            overflow: hidden;
-            cursor: pointer;
+                0 8px 32px rgba(0, 0, 0, 0.35),
+                inset 0 1px 0 rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(40px);
+            -webkit-backdrop-filter: blur(40px);
         }
 
-        /* Liquid Fill */
-        .liquid-fill {
+        /* ===== THANH KÍNH DI CHUYỂN — CỰC TRONG + KHÚC XẠ ===== */
+        .glass-lens {
             position: absolute;
             top: 0;
-            left: 0;
-            height: 100%;
-            width: 52%;
-            background: linear-gradient(90deg, 
-                rgba(120, 180, 255, 0.35),
-                rgba(180, 220, 255, 0.55)
+            bottom: 0;
+            background: linear-gradient(135deg,
+                rgba(255, 255, 255, 0.28),
+                rgba(255, 255, 255, 0.08)
             );
-            border-radius: 36px;
-            transition: width 0.15s ease-out;
-        }
-
-        /* Bubble / Glow Handle */
-        .liquid-handle {
-            position: absolute;
-            top: 50%;
-            left: 52%;
-            transform: translate(-50%, -50%);
-            width: 64px;
-            height: 64px;
-            background: radial-gradient(circle at 30% 30%,
-                rgba(255, 255, 255, 0.95),
-                rgba(210, 230, 255, 0.6)
-            );
-            border-radius: 50%;
+            border-radius: 999px;
+            border: 1px solid rgba(255, 255, 255, 0.25);
             box-shadow:
-                0 0 20px rgba(160, 210, 255, 0.6),
-                0 0 40px rgba(160, 210, 255, 0.3),
-                inset 0 -4px 12px rgba(100, 160, 220, 0.25),
-                inset 0 4px 8px rgba(255, 255, 255, 0.8);
-            transition: left 0.15s ease-out;
-            cursor: grab;
-        }
-
-        .liquid-handle:active {
-            cursor: grabbing;
-        }
-
-        /* Volume Icon + Number */
-        .volume-display {
-            position: absolute;
-            left: 24px;
-            top: 50%;
-            transform: translateY(-50%);
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            color: rgba(255, 255, 255, 0.9);
-            font-size: 22px;
-            font-weight: 500;
+                0 0 12px rgba(255, 255, 255, 0.08),
+                inset 0 1px 0 rgba(255, 255, 255, 0.35),
+                inset 0 -1px 0 rgba(255, 255, 255, 0.1);
+            transition: all 0.25s cubic-bezier(0.25, 0.1, 0.25, 1);
             z-index: 2;
-            pointer-events: none;
+            overflow: hidden;
         }
 
-        .volume-icon {
-            font-size: 24px;
-        }
-
-        .volume-value {
-            font-variant-numeric: tabular-nums;
-            min-width: 32px;
-        }
-
-        /* Ripple effect */
-        .ripple {
+        /* Hiệu ứng cầu vồng khúc xạ ánh sáng trên viền */
+        .glass-lens::before {
+            content: '';
             position: absolute;
-            border-radius: 50%;
-            background: rgba(255, 255, 255, 0.3);
-            transform: scale(0);
-            animation: ripple-effect 0.6s ease-out forwards;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(
+                45deg,
+                transparent 40%,
+                rgba(255, 200, 150, 0.06) 45%,
+                rgba(200, 230, 255, 0.08) 50%,
+                rgba(255, 200, 220, 0.06) 55%,
+                transparent 60%
+            );
+            animation: prismShift 3s linear infinite;
             pointer-events: none;
         }
 
-        @keyframes ripple-effect {
-            to {
-                transform: scale(3);
-                opacity: 0;
-            }
+        @keyframes prismShift {
+            0% { transform: translateX(-25%) translateY(-25%) rotate(0deg); }
+            100% { transform: translateX(-25%) translateY(-25%) rotate(360deg); }
+        }
+
+        /* ===== CÁC MỤC MENU ===== */
+        .nav-item {
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 4px;
+            padding: 12px 36px;
+            cursor: pointer;
+            z-index: 3;
+            color: rgba(255, 255, 255, 0.65);
+            transition: color 0.3s ease, transform 0.2s ease;
+            user-select: none;
+        }
+
+        .nav-item.active {
+            color: #ffffff;
+        }
+
+        .nav-item:active {
+            transform: scale(0.96);
+        }
+
+        .nav-item svg {
+            width: 24px;
+            height: 24px;
+            fill: currentColor;
+        }
+
+        .nav-item span {
+            font-size: 13px;
+            font-weight: 500;
+            letter-spacing: -0.3px;
         }
     </style>
 </head>
 <body>
-    <div class="slider-container">
-        <div class="glass-track" id="sliderTrack">
-            <div class="liquid-fill" id="liquidFill"></div>
-            <div class="liquid-handle" id="liquidHandle"></div>
-            <div class="volume-display">
-                <span class="volume-icon">🔊</span>
-                <span class="volume-value" id="volumeValue">52</span>
-            </div>
+
+    <nav class="nav-bar" id="navBar">
+        <div class="glass-lens" id="glassLens"></div>
+
+        <div class="nav-item" data-index="0">
+            <svg viewBox="0 0 24 24"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></svg>
+            <span>Home</span>
         </div>
-    </div>
+        <div class="nav-item" data-index="1">
+            <svg viewBox="0 0 24 24"><path d="M15.5 14h-.79l-.28-.27C15.41 12.59 16 11.11 16 9.5 16 5.91 13.09 3 9.5 3S3 5.91 3 9.5 5.91 16 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/></svg>
+            <span>Search</span>
+        </div>
+        <div class="nav-item" data-index="2">
+            <svg viewBox="0 0 24 24"><path d="M16.5 3c-1.74 0-3.41.81-4.5 2.09C10.91 3.81 9.24 3 7.5 3 4.42 3 2 5.42 2 8.5c0 3.78 3.4 6.86 8.55 11.54L12 21.35l1.45-1.32C18.6 15.36 22 12.28 22 8.5 22 5.42 19.58 3 16.5 3zm-4.4 15.55l-.1.1-.1-.1C7.14 14.24 4 11.39 4 8.5 4 6.5 5.5 5 7.5 5c1.54 0 3.04.99 3.57 2.36h1.87C13.46 5.99 14.96 5 16.5 5c2 0 3.5 1.5 3.5 3.5 0 2.89-3.14 5.74-7.9 10.05z"/></svg>
+            <span>Saved</span>
+        </div>
+        <div class="nav-item" data-index="3">
+            <svg viewBox="0 0 24 24"><path d="M4 6H2v14c0 1.1.9 2 2 2h14v-2H4V6zm16-4H8c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zm-1 9h-4v4h-2v-4H9V9h4V5h2v4h4v2z"/></svg>
+            <span>Library</span>
+        </div>
+    </nav>
 
-    <script>
-        const track = document.getElementById('sliderTrack');
-        const fill = document.getElementById('liquidFill');
-        const handle = document.getElementById('liquidHandle');
-        const valueDisplay = document.getElementById('volumeValue');
-        
-        let volume = 52;
-        let isDragging = false;
+<script>
+const navBar = document.getElementById('navBar');
+const glassLens = document.getElementById('glassLens');
+const items = document.querySelectorAll('.nav-item');
 
-        function updateSlider(newPercent) {
-            volume = Math.max(0, Math.min(100, newPercent));
-            fill.style.width = `${volume}%`;
-            handle.style.left = `${volume}%`;
-            valueDisplay.textContent = Math.round(volume);
+let currentIndex = 0;
+let isDragging = false;
+
+// Cập nhật vị trí kính
+function updateLens(targetEl, animate = true) {
+    const rect = targetEl.getBoundingClientRect();
+    const parentRect = navBar.getBoundingClientRect();
+    const offset = 4;
+
+    glassLens.style.transition = animate 
+        ? 'all 0.25s cubic-bezier(0.25, 0.1, 0.25, 1)' 
+        : 'none';
+    
+    glassLens.style.left = `${rect.left - parentRect.left - offset}px`;
+    glassLens.style.width = `${rect.width + offset * 2}px`;
+}
+
+// Đặt trạng thái active
+function setActive(index) {
+    items.forEach((item, i) => {
+        item.classList.toggle('active', i === index);
+    });
+    currentIndex = index;
+}
+
+// Khởi tạo
+updateLens(items[0]);
+setActive(0);
+
+// === CLICK NHẬN CHỌN ===
+items.forEach((item, idx) => {
+    item.addEventListener('click', () => {
+        setActive(idx);
+        updateLens(item);
+    });
+});
+
+// === KÉO GIỮ — THANH KÍNH THEO CHUỘT ===
+navBar.addEventListener('mousedown', (e) => {
+    isDragging = true;
+    moveLensToMouse(e);
+});
+
+document.addEventListener('mousemove', (e) => {
+    if (!isDragging) return;
+    moveLensToMouse(e);
+});
+
+document.addEventListener('mouseup', () => {
+    if (!isDragging) return;
+    isDragging = false;
+    // Tìm mục gần nhất để "bám" vào khi nhả chuột
+    snapToNearestItem();
+});
+
+// === HỖ TRỢ CẢM ỨNG ĐIỆN THOẠI ===
+navBar.addEventListener('touchstart', (e) => {
+    isDragging = true;
+    moveLensToMouse(e.touches[0]);
+});
+
+document.addEventListener('touchmove', (e) => {
+    if (!isDragging) return;
+    moveLensToMouse(e.touches[0]);
+});
+
+document.addEventListener('touchend', () => {
+    isDragging = false;
+    snapToNearestItem();
+});
+
+// Di chuyển kính theo vị trí chuột
+function moveLensToMouse(e) {
+    const rect = navBar.getBoundingClientRect();
+    const x = e.clientX - rect.left;
+    const lensWidth = glassLens.offsetWidth;
+    
+    // Giới hạn không cho ra ngoài thanh điều hướng
+    const minX = 0;
+    const maxX = rect.width - lensWidth;
+    const newX = Math.max(minX, Math.min(maxX, x - lensWidth / 2));
+    
+    glassLens.style.transition = 'none';
+    glassLens.style.left = `${newX}px`;
+}
+
+// Tìm và bám vào mục gần nhất khi nhả chuột
+function snapToNearestItem() {
+    const lensRect = glassLens.getBoundingClientRect();
+    const lensCenter = lensRect.left + lensRect.width / 2;
+
+    let closestIdx = 0;
+    let minDist = Infinity;
+
+    items.forEach((item, idx) => {
+        const itemRect = item.getBoundingClientRect();
+        const itemCenter = itemRect.left + itemRect.width / 2;
+        const dist = Math.abs(lensCenter - itemCenter);
+        if (dist < minDist) {
+            minDist = dist;
+            closestIdx = idx;
         }
+    });
 
-        // Click on track
-        track.addEventListener('click', (e) => {
-            const rect = track.getBoundingClientRect();
-            const percent = ((e.clientX - rect.left) / rect.width) * 100;
-            updateSlider(percent);
-            createRipple(e);
-        });
+    setActive(closestIdx);
+    updateLens(items[closestIdx], true);
+}
 
-        // Drag handle
-        handle.addEventListener('mousedown', () => isDragging = true);
-        document.addEventListener('mouseup', () => isDragging = false);
-        document.addEventListener('mousemove', (e) => {
-            if (!isDragging) return;
-            const rect = track.getBoundingClientRect();
-            const percent = ((e.clientX - rect.left) / rect.width) * 100;
-            updateSlider(percent);
-        });
+// Cập nhật lại khi thay đổi kích thước cửa sổ
+window.addEventListener('resize', () => {
+    updateLens(items[currentIndex]);
+});
+</script>
 
-        // Touch support
-        handle.addEventListener('touchstart', () => isDragging = true);
-        document.addEventListener('touchend', () => isDragging = false);
-        document.addEventListener('touchmove', (e) => {
-            if (!isDragging) return;
-            const rect = track.getBoundingClientRect();
-            const touch = e.touches[0];
-            const percent = ((touch.clientX - rect.left) / rect.width) * 100;
-            updateSlider(percent);
-        });
-
-        // Ripple animation
-        function createRipple(e) {
-            const ripple = document.createElement('div');
-            ripple.classList.add('ripple');
-            const rect = track.getBoundingClientRect();
-            const size = 40;
-            ripple.style.width = ripple.style.height = `${size}px`;
-            ripple.style.left = `${e.clientX - rect.left - size/2}px`;
-            ripple.style.top = `${e.clientY - rect.top - size/2}px`;
-            track.appendChild(ripple);
-            setTimeout(() => ripple.remove(), 600);
-        }
-    </script>
 </body>
 </html>
