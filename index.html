@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Apple Liquid Glass Interactive Lens Menu</title>
+<title>Apple Liquid Glass True Lens</title>
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; }
 
@@ -13,66 +13,77 @@
     place-items: center;
     font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", sans-serif;
     color: #fff;
-    background: #0a191a;
+    background: #091718;
     overflow: hidden;
     user-select: none;
   }
 
-  /* Nền sóng vàng - xanh rêu trừu tượng giống ảnh mẫu để thấy rõ độ khúc xạ */
+  /* Vùng chứa toàn bộ cảnh để thấu kính bẻ cong đồng bộ cả nền + chữ + icon */
+  .scene {
+    position: relative;
+    width: 100vw;
+    height: 100vh;
+    display: grid;
+    place-items: center;
+  }
+
+  /* Nền sóng vàng - xanh rêu */
   .abstract-bg {
-    position: fixed;
+    position: absolute;
     inset: -10%;
     z-index: 0;
     background:
-      radial-gradient(ellipse 55% 35% at 22% 45%, rgba(226, 158, 43, 0.85), transparent 65%),
-      radial-gradient(ellipse 50% 40% at 76% 52%, rgba(218, 146, 32, 0.9), transparent 62%),
-      radial-gradient(ellipse 40% 60% at 48% 30%, rgba(18, 52, 54, 0.95), transparent 70%),
-      radial-gradient(ellipse 65% 45% at 55% 80%, rgba(196, 130, 28, 0.75), transparent 65%),
-      linear-gradient(125deg, #091c1e 0%, #163638 45%, #0c1f21 100%);
-    filter: blur(18px) contrast(115%);
+      radial-gradient(ellipse 48% 32% at 24% 46%, rgba(228, 158, 38, 0.9), transparent 64%),
+      radial-gradient(ellipse 46% 36% at 75% 52%, rgba(220, 148, 28, 0.92), transparent 62%),
+      radial-gradient(ellipse 42% 55% at 48% 35%, rgba(16, 48, 50, 0.96), transparent 70%),
+      radial-gradient(ellipse 60% 42% at 54% 78%, rgba(196, 130, 28, 0.78), transparent 65%),
+      linear-gradient(125deg, #091c1e 0%, #153537 45%, #0c1f21 100%);
+    filter: blur(16px) contrast(115%);
     animation: bgFlow 14s ease-in-out infinite alternate;
   }
 
   @keyframes bgFlow {
-    0%   { transform: scale(1) translate(0, 0) rotate(0deg); }
-    100% { transform: scale(1.08) translate(-2%, 2%) rotate(2deg); }
+    0%   { transform: scale(1) translate(0, 0); }
+    100% { transform: scale(1.06) translate(-1.5%, 1.5%); }
   }
 
   .hint {
     position: fixed;
-    top: 36px;
-    z-index: 10;
-    font-size: 14px;
-    color: rgba(255, 255, 255, 0.7);
+    top: 32px;
+    z-index: 20;
+    font-size: 13.5px;
+    color: rgba(255, 255, 255, 0.78);
     background: rgba(255, 255, 255, 0.08);
     padding: 8px 16px;
     border-radius: 999px;
     backdrop-filter: blur(10px);
-    border: 1px solid rgba(255, 255, 255, 0.15);
+    border: 1px solid rgba(255, 255, 255, 0.16);
   }
 
-  /* Thanh Dock Liquid Glass siêu trong suốt */
+  /* Vùng bị khúc xạ trực tiếp bởi thấu kính (bao gồm nền dock + chữ + icon -> KHÔNG BAO GIỜ NHÂN ĐÔI) */
+  .refracted-stage {
+    position: relative;
+    z-index: 2;
+    filter: url(#true-liquid-lens);
+  }
+
+  /* Thanh Dock trong suốt */
   .liquid-dock {
     position: relative;
-    z-index: 5;
     display: flex;
     align-items: center;
     padding: 8px 14px;
     border-radius: 999px;
-    cursor: grab;
-    touch-action: none;
 
-    /* Nền kính cực trong, giữ nguyên chi tiết màu phía sau */
     background: linear-gradient(
       180deg,
-      rgba(255, 255, 255, 0.11) 0%,
+      rgba(255, 255, 255, 0.12) 0%,
       rgba(255, 255, 255, 0.03) 50%,
       rgba(255, 255, 255, 0.09) 100%
     );
-    backdrop-filter: url(#dock-refraction) blur(1.5px) saturate(135%);
-    -webkit-backdrop-filter: blur(14px) saturate(150%);
+    backdrop-filter: blur(12px) saturate(145%);
+    -webkit-backdrop-filter: blur(12px) saturate(145%);
 
-    /* Viền sáng thủy tinh mỏng 3D */
     box-shadow:
       0 22px 45px rgba(0, 0, 0, 0.45),
       inset 0 1px 1px rgba(255, 255, 255, 0.55),
@@ -81,14 +92,7 @@
       inset -1.5px 0 2px rgba(255, 255, 255, 0.35);
   }
 
-  .liquid-dock:active {
-    cursor: grabbing;
-  }
-
-  /* Các mục Icon + Chữ */
   .nav-item {
-    position: relative;
-    z-index: 1;
     width: 96px;
     height: 68px;
     display: flex;
@@ -96,19 +100,18 @@
     align-items: center;
     justify-content: center;
     gap: 6px;
-    color: rgba(255, 255, 255, 0.88);
+    color: rgba(255, 255, 255, 0.86);
     font-size: 13px;
     font-weight: 500;
     letter-spacing: -0.01em;
-    pointer-events: none; /* Để thanh dock bắt trọn sự kiện kéo mượt mà */
-    transition: color 0.2s ease, transform 0.2s ease;
+    transition: color 0.2s ease;
   }
 
   .nav-item svg {
     width: 22px;
     height: 22px;
     stroke: currentColor;
-    stroke-width: 1.8;
+    stroke-width: 1.85;
     fill: none;
     stroke-linecap: round;
     stroke-linejoin: round;
@@ -118,35 +121,40 @@
     color: #ffffff;
   }
 
-  /* GIỌT NƯỚC THẤU KÍNH (LENS) ĐÈ LÊN TRÊN ICON & CHỮ */
-  .glass-lens {
+  /* Lớp tương tác + Vỏ thủy tinh của giọt nước (không dùng backdrop-filter displacement nên không tạo bóng đôi) */
+  .interaction-layer {
+    position: absolute;
+    inset: 0;
+    z-index: 5;
+    border-radius: 999px;
+    cursor: grab;
+    touch-action: none;
+  }
+  .interaction-layer:active {
+    cursor: grabbing;
+  }
+
+  .glass-shell {
     position: absolute;
     top: 50%;
     left: 0;
-    width: 96px;
-    height: 68px;
     border-radius: 999px;
-    z-index: 3; /* Nằm TRÊN chữ & icon để bẻ cong cả chữ bên dưới như thấu kính thật */
     pointer-events: none;
 
-    /* Bộ lọc SVG bẻ cong & phóng đại nội dung bên dưới giọt nước theo thời gian thực */
-    backdrop-filter: url(#lens-magnify-refract) saturate(150%) brightness(1.08);
-    -webkit-backdrop-filter: blur(2px) brightness(1.15);
-
+    /* Phản chiếu ánh sáng bề mặt giọt nước + viền tán sắc cầu vồng */
     background: radial-gradient(
-      circle at 35% 25%,
-      rgba(255, 255, 255, 0.22) 0%,
-      rgba(255, 255, 255, 0.02) 58%,
+      circle at 32% 24%,
+      rgba(255, 255, 255, 0.24) 0%,
+      rgba(255, 255, 255, 0.03) 55%,
       rgba(255, 255, 255, 0.14) 100%
     );
 
-    /* Viền sáng tán sắc cầu vồng (Chromatic rim) đặc trưng khi giọt nước căng lên */
     box-shadow:
-      0 14px 32px rgba(0, 0, 0, 0.38),
-      inset 0 1.5px 1.5px rgba(255, 255, 255, 0.85),
+      0 14px 30px rgba(0, 0, 0, 0.35),
+      inset 0 1.5px 1.5px rgba(255, 255, 255, 0.9),
       inset 0 -1.5px 1.5px rgba(255, 255, 255, 0.55),
-      inset 2px 0 2.5px rgba(110, 210, 255, 0.65),
-      inset -2px 0 2.5px rgba(255, 165, 110, 0.65);
+      inset 2px 0 2.5px rgba(105, 210, 255, 0.7),
+      inset -2px 0 2.5px rgba(255, 165, 105, 0.7);
 
     will-change: transform, width, height;
   }
@@ -154,142 +162,121 @@
 </head>
 <body>
 
-  <div class="abstract-bg"></div>
-  <div class="hint">Nhấn giữ chuột vào thanh menu và kéo qua lại để xem giọt nước phóng đại</div>
+  <div class="hint">Nhấn giữ chuột vào thanh menu và kéo qua lại</div>
 
-  <!-- Bộ lọc SVG bẻ cong viền thanh Dock & thấu kính giọt nước -->
+  <!-- Bộ lọc SVG bẻ cong trực tiếp bề mặt menu + chữ + icon -->
   <svg width="0" height="0" style="position:fixed;pointer-events:none">
     <defs>
-      <!-- 1. Khúc xạ nhẹ cho thanh Dock -->
-      <filter id="dock-refraction" x="-10%" y="-10%" width="120%" height="120%" color-interpolation-filters="sRGB">
-        <feImage id="dock-map" x="0" y="0" width="100%" height="100%" preserveAspectRatio="none" result="map" />
-        <feDisplacementMap in="SourceGraphic" in2="map" scale="18" xChannelSelector="R" yChannelSelector="G" />
-      </filter>
-
-      <!-- 2. Thấu kính lồi + bẻ cong viền mạnh cho Giọt Nước khi kéo -->
-      <filter id="lens-magnify-refract" x="-20%" y="-20%" width="140%" height="140%" color-interpolation-filters="sRGB">
-        <feImage id="lens-map" x="0" y="0" width="100%" height="100%" preserveAspectRatio="none" result="lmap" />
-        <feDisplacementMap id="lens-displace" in="SourceGraphic" in2="lmap" scale="28" xChannelSelector="R" yChannelSelector="G" />
+      <filter id="true-liquid-lens" x="-25%" y="-40%" width="150%" height="180%" color-interpolation-filters="sRGB">
+        <feImage id="dynamic-lens-map" x="0" y="0" width="100%" height="100%" preserveAspectRatio="none" result="map" />
+        <feDisplacementMap id="dynamic-displace" in="SourceGraphic" in2="map" scale="26" xChannelSelector="R" yChannelSelector="G" />
       </filter>
     </defs>
   </svg>
 
-  <!-- Thanh Menu -->
-  <nav class="liquid-dock" id="dock">
-    <div class="glass-lens" id="lens"></div>
+  <div class="scene">
+    <div class="abstract-bg"></div>
 
-    <div class="nav-item active" data-index="0">
-      <svg viewBox="0 0 24 24"><path d="M3 10.5L12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1v-9.5z"/></svg>
-      <span>Home</span>
-    </div>
+    <div style="position:relative;">
+      <!-- Toàn bộ phần tử bên trong được uốn cong 1 lần duy nhất -> chữ & icon méo tự nhiên, 0 bóng đôi -->
+      <div class="refracted-stage" id="stage">
+        <nav class="liquid-dock" id="dock">
+          <div class="nav-item" data-index="0">
+            <svg viewBox="0 0 24 24"><path d="M3 10.5L12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1v-9.5z"/></svg>
+            <span>Home</span>
+          </div>
 
-    <div class="nav-item" data-index="1">
-      <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
-      <span>Search</span>
-    </div>
+          <div class="nav-item" data-index="1">
+            <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+            <span>Search</span>
+          </div>
 
-    <div class="nav-item" data-index="2">
-      <svg viewBox="0 0 24 24"><path d="M12 20.5s-7-4.5-9-9.2C1.4 7.6 4.2 4.5 7.5 4.5c2 0 3.6 1 4.5 2.5.9-1.5 2.5-2.5 4.5-2.5 3.3 0 6.1 3.1 4.5 6.8-2 4.7-9 9.2-9 9.2z"/></svg>
-      <span>Save</span>
-    </div>
+          <div class="nav-item active" data-index="2">
+            <svg viewBox="0 0 24 24"><path d="M12 20.5s-7-4.5-9-9.2C1.4 7.6 4.2 4.5 7.5 4.5c2 0 3.6 1 4.5 2.5.9-1.5 2.5-2.5 4.5-2.5 3.3 0 6.1 3.1 4.5 6.8-2 4.7-9 9.2-9 9.2z"/></svg>
+            <span>Save</span>
+          </div>
 
-    <div class="nav-item" data-index="3">
-      <svg viewBox="0 0 24 24"><polygon points="12 3 21 8 12 13 3 8 12 3"/><polyline points="3 12.5 12 17.5 21 12.5"/><polyline points="3 17 12 22 21 17"/></svg>
-      <span>Library</span>
+          <div class="nav-item" data-index="3">
+            <svg viewBox="0 0 24 24"><polygon points="12 3 21 8 12 13 3 8 12 3"/><polyline points="3 12.5 12 17.5 21 12.5"/><polyline points="3 17 12 22 21 17"/></svg>
+            <span>Library</span>
+          </div>
+        </nav>
+      </div>
+
+      <!-- Lớp bắt chuột + vỏ giọt nước phát sáng -->
+      <div class="interaction-layer" id="touchArea">
+        <div class="glass-shell" id="shell"></div>
+      </div>
     </div>
-  </nav>
+  </div>
 
 <script>
   const dock = document.getElementById('dock');
-  const lens = document.getElementById('lens');
+  const touchArea = document.getElementById('touchArea');
+  const shell = document.getElementById('shell');
   const items = [...dock.querySelectorAll('.nav-item')];
-  const dockMapImg = document.getElementById('dock-map');
-  const lensMapImg = document.getElementById('lens-map');
-  const lensDisplace = document.getElementById('lens-displace');
+  const mapImg = document.getElementById('dynamic-lens-map');
+  const displaceNode = document.getElementById('dynamic-displace');
 
-  // Tạo bản đồ khúc xạ cho thanh Dock (chỉ bẻ nhẹ ở sát mép viền)
-  function buildDockMap() {
-    const rect = dock.getBoundingClientRect();
-    const w = Math.max(1, Math.round(rect.width));
-    const h = Math.max(1, Math.round(rect.height));
-    const canvas = document.createElement('canvas');
-    canvas.width = w; canvas.height = h;
-    const ctx = canvas.getContext('2d');
-    const img = ctx.createImageData(w, h);
+  // Canvas offscreen để vẽ bản đồ thấu kính theo vị trí giọt nước theo thời gian thực
+  const mapCanvas = document.createElement('canvas');
+  const mapCtx = mapCanvas.getContext('2d');
+
+  // Vẽ sẵn 1 mẫu giọt nước (sprite) để ghép cực nhanh 60fps
+  const stampCanvas = document.createElement('canvas');
+  const stampCtx = stampCanvas.getContext('2d');
+
+  function prepareLensStamp(w, h) {
+    stampCanvas.width = w;
+    stampCanvas.height = h;
+    const img = stampCtx.createImageData(w, h);
     const r = h / 2;
-    const bezel = 14;
+    const bezel = 24;
 
     for (let y = 0; y < h; y++) {
       for (let x = 0; x < w; x++) {
         const cx = Math.max(r, Math.min(w - r, x));
-        const dx = x - cx, dy = y - r;
-        const dist = Math.hypot(dx, dy);
-        const edge = r - dist;
-        let nx = 0, ny = 0;
-        if (edge < bezel && dist > 0) {
-          const f = Math.pow(1 - Math.max(0, edge) / bezel, 2);
-          nx = (dx / dist) * f;
-          ny = (dy / dist) * f;
-        }
-        const i = (y * w + x) * 4;
-        img.data[i]     = 128 + nx * 127;
-        img.data[i + 1] = 128 + ny * 127;
-        img.data[i + 2] = 128;
-        img.data[i + 3] = 255;
-      }
-    }
-    ctx.putImageData(img, 0, 0);
-    dockMapImg.setAttribute('href', canvas.toDataURL());
-  }
-
-  // Tạo bản đồ thấu kính hội tụ + bẻ mép mạnh cho Giọt Nước (giống ảnh mẫu)
-  function buildLensMap() {
-    const w = 160, h = 130;
-    const canvas = document.createElement('canvas');
-    canvas.width = w; canvas.height = h;
-    const ctx = canvas.getContext('2d');
-    const img = ctx.createImageData(w, h);
-    const r = h / 2;
-    const bezel = 22;
-
-    for (let y = 0; y < h; y++) {
-      for (let x = 0; x < w; x++) {
-        const cx = Math.max(r, Math.min(w - r, x));
-        const dx = x - cx, dy = y - r;
+        const dx = x - cx;
+        const dy = y - r;
         const dist = Math.hypot(dx, dy);
         const edge = r - dist;
 
-        // Hiệu ứng thấu kính lồi nhẹ ở giữa (phóng đại chữ) + bẻ gập mạnh ở sát viền
-        let nx = (x - w / 2) / (w / 2) * 0.22;
-        let ny = (y - h / 2) / (h / 2) * 0.22;
+        let nx = 0, ny = 0, alpha = 0;
 
-        if (edge < bezel && dist > 0) {
-          const f = Math.pow(1 - Math.max(0, edge) / bezel, 1.7);
-          nx += (dx / dist) * f * 0.95;
-          ny += (dy / dist) * f * 0.95;
+        if (edge > 0) {
+          alpha = Math.min(1, edge / 3); // Khử răng cưa mép giọt nước
+
+          // 1. Vùng giữa: Thấu kính lồi phóng đại chữ & icon mượt mà
+          const normX = (x - w / 2) / (w / 2);
+          const normY = (y - h / 2) / (h / 2);
+          nx = normX * 0.28;
+          ny = normY * 0.28;
+
+          // 2. Vùng viền: Bẻ gập ánh sáng mạnh đặc trưng của giọt chất lỏng Apple
+          if (edge < bezel && dist > 0) {
+            const rimFactor = Math.pow(1 - edge / bezel, 1.85);
+            nx += (dx / dist) * rimFactor * 0.92;
+            ny += (dy / dist) * rimFactor * 0.92;
+          }
         }
 
         const i = (y * w + x) * 4;
         img.data[i]     = Math.max(0, Math.min(255, 128 + nx * 127));
         img.data[i + 1] = Math.max(0, Math.min(255, 128 + ny * 127));
         img.data[i + 2] = 128;
-        img.data[i + 3] = 255;
+        img.data[i + 3] = Math.round(alpha * 255);
       }
     }
-    ctx.putImageData(img, 0, 0);
-    lensMapImg.setAttribute('href', canvas.toDataURL());
+    stampCtx.putImageData(img, 0, 0);
   }
 
-  // Trạng thái chuyển động đàn hồi (Spring Physics)
   let isPressed = false;
-  let activeIndex = 0;
+  let activeIndex = 2;
 
-  // Vị trí tâm X của giọt nước tính theo thanh dock
   let curX = 0, targetX = 0, velX = 0;
-  // Kích thước giọt nước (khi ấn giữ sẽ phình to vượt ra ngoài thanh dock như ảnh)
   let curW = 94, targetW = 94, velW = 0;
   let curH = 66, targetH = 66, velH = 0;
-  let curScale = 18, targetScale = 18;
+  let curScale = 12, targetScale = 12;
 
   function getItemCenterX(index) {
     const dockRect = dock.getBoundingClientRect();
@@ -302,7 +289,7 @@
     targetX = getItemCenterX(index);
     targetW = 94;
     targetH = 66;
-    targetScale = 14; // Nghỉ thì bẻ nhẹ
+    targetScale = 12;
     items.forEach((el, idx) => el.classList.toggle('active', idx === index));
     if (immediate) {
       curX = targetX;
@@ -315,16 +302,13 @@
   function updateFromPointer(clientX) {
     const dockRect = dock.getBoundingClientRect();
     const relX = clientX - dockRect.left;
-    const minX = 48;
-    const maxX = dockRect.width - 48;
-    targetX = Math.max(minX, Math.min(maxX, relX));
+    targetX = Math.max(48, Math.min(dockRect.width - 48, relX));
 
-    // Phình to vượt mép thanh dock (84px -> 104px chiều cao) đúng như ảnh bạn gửi
-    targetW = 124;
-    targetH = 102;
-    targetScale = 34; // Khi nhấn giữ thì thấu kính bẻ cong chữ & viền cực rõ
+    // Khi ấn chuột -> giọt nước nở to vượt mép thanh menu & tăng cường độ khúc xạ chữ/icon
+    targetW = 126;
+    targetH = 104;
+    targetScale = 30;
 
-    // Tìm item gần vị trí chuột nhất
     let closest = 0, minDist = Infinity;
     items.forEach((_, idx) => {
       const d = Math.abs(targetX - getItemCenterX(idx));
@@ -334,13 +318,13 @@
     items.forEach((el, idx) => el.classList.toggle('active', idx === closest));
   }
 
-  dock.addEventListener('pointerdown', (e) => {
+  touchArea.addEventListener('pointerdown', (e) => {
     isPressed = true;
-    dock.setPointerCapture(e.pointerId);
+    touchArea.setPointerCapture(e.pointerId);
     updateFromPointer(e.clientX);
   });
 
-  dock.addEventListener('pointermove', (e) => {
+  touchArea.addEventListener('pointermove', (e) => {
     if (!isPressed) return;
     updateFromPointer(e.clientX);
   });
@@ -351,11 +335,36 @@
     snapToItem(activeIndex);
   };
 
-  dock.addEventListener('pointerup', releasePointer);
-  dock.addEventListener('pointercancel', releasePointer);
+  touchArea.addEventListener('pointerup', releasePointer);
+  touchArea.addEventListener('pointercancel', releasePointer);
+
+  // Đồng bộ kích thước bản đồ SVG theo vùng filter (-25% X, -40% Y, 150% W, 180% H)
+  function syncMapCanvasSize() {
+    const rect = dock.getBoundingClientRect();
+    mapCanvas.width = Math.round(rect.width * 1.5);
+    mapCanvas.height = Math.round(rect.height * 1.8);
+  }
+
+  function renderRefractionFrame() {
+    const dockW = dock.offsetWidth;
+    const dockH = dock.offsetHeight;
+    const padX = dockW * 0.25;
+    const padY = dockH * 0.40;
+
+    // Đổ nền trung tính rgb(128, 128, 128) = không bẻ cong những vùng nằm ngoài giọt nước
+    mapCtx.fillStyle = 'rgb(128, 128, 128)';
+    mapCtx.fillRect(0, 0, mapCanvas.width, mapCanvas.height);
+
+    // Vẽ giọt nước thấu kính đúng tọa độ hiện tại
+    const drawX = padX + curX - curW / 2;
+    const drawY = padY + dockH / 2 - curH / 2;
+    mapCtx.drawImage(stampCanvas, drawX, drawY, curW, curH);
+
+    mapImg.setAttribute('href', mapCanvas.toDataURL());
+  }
 
   function animate() {
-    const stiffness = 0.2;
+    const stiffness = 0.22;
     const damping = 0.72;
 
     velX = (velX + (targetX - curX) * stiffness) * damping;
@@ -367,28 +376,28 @@
     velH = (velH + (targetH - curH) * stiffness) * damping;
     curH += velH;
 
-    curScale += (targetScale - curScale) * 0.18;
-    lensDisplace.setAttribute('scale', curScale.toFixed(1));
+    curScale += (targetScale - curScale) * 0.2;
+    displaceNode.setAttribute('scale', curScale.toFixed(1));
 
-    // Độ biến dạng giọt nước dãn nhẹ theo vận tốc kéo ngang
     const stretchX = 1 + Math.min(Math.abs(velX) * 0.012, 0.18);
     const squashY  = 1 - Math.min(Math.abs(velX) * 0.006, 0.09);
 
-    lens.style.width = `${curW}px`;
-    lens.style.height = `${curH}px`;
-    lens.style.transform = `translate3d(${curX - curW / 2}px, -50%, 0) scale(${stretchX}, ${squashY})`;
+    shell.style.width = `${curW}px`;
+    shell.style.height = `${curH}px`;
+    shell.style.transform = `translate3d(${curX - curW / 2}px, -50%, 0) scale(${stretchX}, ${squashY})`;
 
+    renderRefractionFrame();
     requestAnimationFrame(animate);
   }
 
   window.addEventListener('resize', () => {
-    buildDockMap();
+    syncMapCanvasSize();
     snapToItem(activeIndex, true);
   });
 
-  buildDockMap();
-  buildLensMap();
-  snapToItem(2, true); // Mặc định đặt ở Save giống ảnh
+  prepareLensStamp(180, 150);
+  syncMapCanvasSize();
+  snapToItem(2, true);
   animate();
 </script>
 </body>
