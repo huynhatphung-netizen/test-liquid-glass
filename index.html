@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Liquid Glass Volume Slider</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, #2c3e50, #34495e);
+            background-image: url('https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=1200');
+            background-size: cover;
+            background-position: center;
+        }
+
+        .slider-container {
+            position: relative;
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+        /* Main Glass Track */
+        .glass-track {
+            position: relative;
+            width: 360px;
+            height: 72px;
+            background: rgba(255, 255, 255, 0.08);
+            border-radius: 36px;
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            box-shadow: 
+                0 8px 32px rgba(0, 0, 0, 0.2),
+                inset 0 1px 0 rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(24px);
+            -webkit-backdrop-filter: blur(24px);
+            overflow: hidden;
+            cursor: pointer;
+        }
+
+        /* Liquid Fill */
+        .liquid-fill {
+            position: absolute;
+            top: 0;
+            left: 0;
+            height: 100%;
+            width: 52%;
+            background: linear-gradient(90deg, 
+                rgba(120, 180, 255, 0.35),
+                rgba(180, 220, 255, 0.55)
+            );
+            border-radius: 36px;
+            transition: width 0.15s ease-out;
+        }
+
+        /* Bubble / Glow Handle */
+        .liquid-handle {
+            position: absolute;
+            top: 50%;
+            left: 52%;
+            transform: translate(-50%, -50%);
+            width: 64px;
+            height: 64px;
+            background: radial-gradient(circle at 30% 30%,
+                rgba(255, 255, 255, 0.95),
+                rgba(210, 230, 255, 0.6)
+            );
+            border-radius: 50%;
+            box-shadow:
+                0 0 20px rgba(160, 210, 255, 0.6),
+                0 0 40px rgba(160, 210, 255, 0.3),
+                inset 0 -4px 12px rgba(100, 160, 220, 0.25),
+                inset 0 4px 8px rgba(255, 255, 255, 0.8);
+            transition: left 0.15s ease-out;
+            cursor: grab;
+        }
+
+        .liquid-handle:active {
+            cursor: grabbing;
+        }
+
+        /* Volume Icon + Number */
+        .volume-display {
+            position: absolute;
+            left: 24px;
+            top: 50%;
+            transform: translateY(-50%);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: rgba(255, 255, 255, 0.9);
+            font-size: 22px;
+            font-weight: 500;
+            z-index: 2;
+            pointer-events: none;
+        }
+
+        .volume-icon {
+            font-size: 24px;
+        }
+
+        .volume-value {
+            font-variant-numeric: tabular-nums;
+            min-width: 32px;
+        }
+
+        /* Ripple effect */
+        .ripple {
+            position: absolute;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.3);
+            transform: scale(0);
+            animation: ripple-effect 0.6s ease-out forwards;
+            pointer-events: none;
+        }
+
+        @keyframes ripple-effect {
+            to {
+                transform: scale(3);
+                opacity: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="slider-container">
+        <div class="glass-track" id="sliderTrack">
+            <div class="liquid-fill" id="liquidFill"></div>
+            <div class="liquid-handle" id="liquidHandle"></div>
+            <div class="volume-display">
+                <span class="volume-icon">🔊</span>
+                <span class="volume-value" id="volumeValue">52</span>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const track = document.getElementById('sliderTrack');
+        const fill = document.getElementById('liquidFill');
+        const handle = document.getElementById('liquidHandle');
+        const valueDisplay = document.getElementById('volumeValue');
+        
+        let volume = 52;
+        let isDragging = false;
+
+        function updateSlider(newPercent) {
+            volume = Math.max(0, Math.min(100, newPercent));
+            fill.style.width = `${volume}%`;
+            handle.style.left = `${volume}%`;
+            valueDisplay.textContent = Math.round(volume);
+        }
+
+        // Click on track
+        track.addEventListener('click', (e) => {
+            const rect = track.getBoundingClientRect();
+            const percent = ((e.clientX - rect.left) / rect.width) * 100;
+            updateSlider(percent);
+            createRipple(e);
+        });
+
+        // Drag handle
+        handle.addEventListener('mousedown', () => isDragging = true);
+        document.addEventListener('mouseup', () => isDragging = false);
+        document.addEventListener('mousemove', (e) => {
+            if (!isDragging) return;
+            const rect = track.getBoundingClientRect();
+            const percent = ((e.clientX - rect.left) / rect.width) * 100;
+            updateSlider(percent);
+        });
+
+        // Touch support
+        handle.addEventListener('touchstart', () => isDragging = true);
+        document.addEventListener('touchend', () => isDragging = false);
+        document.addEventListener('touchmove', (e) => {
+            if (!isDragging) return;
+            const rect = track.getBoundingClientRect();
+            const touch = e.touches[0];
+            const percent = ((touch.clientX - rect.left) / rect.width) * 100;
+            updateSlider(percent);
+        });
+
+        // Ripple animation
+        function createRipple(e) {
+            const ripple = document.createElement('div');
+            ripple.classList.add('ripple');
+            const rect = track.getBoundingClientRect();
+            const size = 40;
+            ripple.style.width = ripple.style.height = `${size}px`;
+            ripple.style.left = `${e.clientX - rect.left - size/2}px`;
+            ripple.style.top = `${e.clientY - rect.top - size/2}px`;
+            track.appendChild(ripple);
+            setTimeout(() => ripple.remove(), 600);
+        }
+    </script>
+</body>
+</html>
