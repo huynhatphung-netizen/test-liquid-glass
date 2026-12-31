@@ -261,13 +261,13 @@
 
       background: linear-gradient(
         180deg,
-        rgba(56, 152, 255, 0.28) 0%,
-        rgba(30, 120, 235, 0.16) 52%,
-        rgba(56, 152, 255, 0.26) 100%
+        rgba(16, 50, 54, 0.28) 0%,
+        rgba(12, 37, 39, 0.16) 52%,
+        rgba(18, 55, 58, 0.28) 100%
       );
       backdrop-filter: blur(12px) saturate(155%);
       -webkit-backdrop-filter: blur(12px) saturate(155%);
-      border: 1px solid rgba(140, 200, 255, 0.42);
+      border: 1px solid rgba(24, 133, 124, 0.42);
 
       box-shadow:
         0 18px 42px rgba(18, 65, 130, 0.18),
@@ -276,10 +276,32 @@
         inset 0 -1px 1.5px rgba(140, 200, 255, 0.36),
         inset 1.5px 0 2px rgba(125, 211, 252, 0.38),
         inset -1.5px 0 2px rgba(125, 211, 252, 0.32);
+
+      transition: background 0.28s ease, border-color 0.28s ease, box-shadow 0.28s ease;
     }
 
     .liquid-dock:active {
       cursor: grabbing;
+    }
+
+    /* Khi menu đi qua nền tối -> chữ, icon & viền kính chuyển sang trắng */
+    .liquid-dock.on-dark {
+      background: linear-gradient(
+        180deg,
+        rgba(255, 255, 255, 0.14) 0%,
+        rgba(255, 255, 255, 0.05) 52%,
+        rgba(255, 255, 255, 0.12) 100%
+      );
+      border-color: rgba(255, 255, 255, 0.24);
+    }
+
+    .liquid-dock.on-dark .nav-item {
+      color: rgba(250, 248, 244, 0.78);
+    }
+
+    .liquid-dock.on-dark .nav-item.active,
+    .liquid-dock.on-dark .items-layer.no-svg-lens .nav-item.active {
+      color: #FFFFFF;
     }
 
     /* ONLY items layer receives the SVG displacement lens filter */
@@ -297,7 +319,7 @@
     }
 
     .items-layer.no-svg-lens .nav-item {
-      transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), color 0.2s ease;
+      transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), color 0.28s ease;
     }
 
     .items-layer.no-svg-lens .nav-item.active {
@@ -318,7 +340,7 @@
       font-weight: 500;
       letter-spacing: -0.01em;
       pointer-events: none;
-      transition: color 0.2s ease;
+      transition: color 0.28s ease;
       white-space: nowrap;
       -webkit-tap-highlight-color: transparent;
     }
@@ -413,9 +435,9 @@
         -webkit-backdrop-filter: blur(12px) saturate(155%);
         background: linear-gradient(
           180deg,
-          rgba(56, 152, 255, 0.28) 0%,
-          rgba(30, 120, 235, 0.16) 52%,
-          rgba(56, 152, 255, 0.26) 100%
+          rgba(16, 50, 54, 0.30) 0%,
+          rgba(12, 37, 39, 0.18) 52%,
+          rgba(18, 55, 58, 0.28) 100%
         );
       }
 
@@ -1579,6 +1601,30 @@
       langVi.className = currentLang === 'vi' ? 'font-bold text-tealdeep-900' : 'text-tealdeep-800/55';
       langEn.className = currentLang === 'en' ? 'font-bold text-tealdeep-900' : 'text-tealdeep-800/55';
     });
+
+    /* ============================================================
+       4. AUTO SWITCH DOCK TEXT COLOR ON DARK SECTIONS
+       ============================================================ */
+    const darkSections = [...document.querySelectorAll('section.dark-ambient')];
+
+    function updateDockTheme() {
+      if (!darkSections.length) return;
+      const dockRect = dock.getBoundingClientRect();
+      const dockMidY = dockRect.top + dockRect.height / 2;
+
+      const isOverDark = darkSections.some((sec) => {
+        const r = sec.getBoundingClientRect();
+        return dockMidY >= r.top && dockMidY <= r.bottom;
+      });
+
+      dock.classList.toggle('on-dark', isOverDark);
+    }
+
+    window.addEventListener('scroll', () => {
+      requestAnimationFrame(updateDockTheme);
+    }, { passive: true });
+    window.addEventListener('resize', updateDockTheme);
+    updateDockTheme();
 
     // Boot Liquid Glass Dock
     if (useSvgLens) {
