@@ -1,392 +1,1592 @@
 <!DOCTYPE html>
-<html lang="vi">
+<html lang="vi" class="scroll-smooth">
 <head>
-<meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Apple Liquid Glass Single Lens</title>
-<style>
-  * { box-sizing: border-box; margin: 0; padding: 0; }
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Bloompod™ — Hệ thống Language Readiness cho trẻ 0–3 tuổi</title>
 
-  body {
-    min-height: 100vh;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    
-   
-    background-image: url('https://images.unsplash.com/photo-1541701494587-cb58502866ab?w=1200');
-    background-size: cover;
-    background-position: center;
-    background-repeat: no-repeat;
-    background-attachment: fixed;
-    /* ======================== */
-}
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
 
+  <!-- Google Fonts: Be Vietnam Pro & Lora -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=Lora:ital,wght@0,500;0,600;1,400;1,500&display=swap" rel="stylesheet" />
 
-  /* Nền sóng vàng - xanh rêu */
-  .abstract-bg {
-    position: fixed;
-    inset: -10%;
-    z-index: 0;
-    background:
-      radial-gradient(ellipse 48% 32% at 24% 46%, rgba(228, 158, 38, 0.9), transparent 64%),
-      radial-gradient(ellipse 46% 36% at 75% 52%, rgba(220, 148, 28, 0.92), transparent 62%),
-      radial-gradient(ellipse 42% 55% at 48% 35%, rgba(16, 48, 50, 0.96), transparent 70%),
-      radial-gradient(ellipse 60% 42% at 54% 78%, rgba(196, 130, 28, 0.78), transparent 65%),
-      linear-gradient(125deg, #091c1e 0%, #153537 45%, #0c1f21 100%);
-    filter: blur(16px) contrast(115%);
-    animation: bgFlow 14s ease-in-out infinite alternate;
-  }
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            cream: {
+              50: '#FAF8F4',
+              100: '#F4F0E8',
+              200: '#EAE3D5',
+            },
+            tealdeep: {
+              900: '#0C2527',
+              800: '#12373A',
+              700: '#1E4E52',
+              600: '#2A666B',
+            },
+            amberwarm: {
+              300: '#F2C166',
+              400: '#E49E26',
+              500: '#C88A2E',
+              600: '#A66F1E',
+            },
+            ink: '#1A2324',
+          },
+          fontFamily: {
+            sans: ['"Be Vietnam Pro"', 'system-ui', 'sans-serif'],
+            serif: ['"Lora"', 'Georgia', 'serif'],
+          },
+        },
+      },
+    };
+  </script>
 
-  @keyframes bgFlow {
-    0%   { transform: scale(1) translate(0, 0); }
-    100% { transform: scale(1.06) translate(-1.5%, 1.5%); }
-  }
+  <style>
+    * { box-sizing: border-box; }
 
-  .hint {
-    position: fixed;
-    top: 32px;
-    z-index: 20;
-    font-size: 13.5px;
-    color: rgba(255, 255, 255, 0.78);
-    background: rgba(255, 255, 255, 0.08);
-    padding: 8px 16px;
-    border-radius: 999px;
-    backdrop-filter: blur(10px);
-    border: 1px solid rgba(255, 255, 255, 0.16);
-  }
+    body {
+      font-family: 'Be Vietnam Pro', system-ui, sans-serif;
+      background-color: #FAF8F4;
+      color: #1A2324;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
 
-  /* Khung thanh Dock cố định (KHÔNG bị filter làm méo khung viền nữa) */
-  .liquid-dock {
-    position: relative;
-    z-index: 5;
-    padding: 8px 14px;
-    border-radius: 999px;
-    cursor: grab;
-    touch-action: none;
+    /* Ambient Hero & Section Gradients */
+    .hero-ambient {
+      background:
+        radial-gradient(ellipse 55% 45% at 78% 38%, rgba(228, 158, 38, 0.16), transparent 65%),
+        radial-gradient(ellipse 50% 50% at 18% 22%, rgba(30, 78, 82, 0.08), transparent 65%),
+        linear-gradient(180deg, #FAF8F4 0%, #F4F0E8 100%);
+    }
 
-    background: linear-gradient(
-      180deg,
-      rgba(255, 255, 255, 0.12) 0%,
-      rgba(255, 255, 255, 0.03) 50%,
-      rgba(255, 255, 255, 0.09) 100%
-    );
-    backdrop-filter: blur(14px) saturate(145%);
-    -webkit-backdrop-filter: blur(14px) saturate(145%);
+    .dark-ambient {
+      background:
+        radial-gradient(ellipse 50% 40% at 20% 25%, rgba(228, 158, 38, 0.22), transparent 65%),
+        radial-gradient(ellipse 48% 55% at 82% 72%, rgba(42, 102, 107, 0.45), transparent 68%),
+        linear-gradient(135deg, #0C2527 0%, #12373A 52%, #0F2D30 100%);
+    }
 
-    box-shadow:
-      0 22px 45px rgba(0, 0, 0, 0.45),
-      inset 0 1px 1px rgba(255, 255, 255, 0.55),
-      inset 0 -1px 1.5px rgba(255, 255, 255, 0.25),
-      inset 1.5px 0 2px rgba(255, 255, 255, 0.35),
-      inset -1.5px 0 2px rgba(255, 255, 255, 0.35);
-  }
+    /* Editorial glass cards with subtle elevation */
+    .glass-card {
+      background: rgba(255, 255, 255, 0.74);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(18, 55, 58, 0.09);
+      box-shadow:
+        0 18px 40px -24px rgba(18, 55, 58, 0.16),
+        inset 0 1px 0 rgba(255, 255, 255, 0.92);
+      transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.3s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.3s ease;
+    }
 
-  .liquid-dock:active {
-    cursor: grabbing;
-  }
+    .glass-card:hover {
+      border-color: rgba(18, 55, 58, 0.18);
+      box-shadow:
+        0 24px 48px -24px rgba(18, 55, 58, 0.22),
+        inset 0 1px 0 rgba(255, 255, 255, 0.96);
+    }
 
-  /* CHỈ lớp chứa chữ & icon mới đi qua thấu kính SVG -> 1 lớp duy nhất, không lệch viền */
-  .items-layer {
-    position: relative;
-    z-index: 2;
-    display: flex;
-    align-items: center;
-    filter: url(#single-lens-filter);
-  }
+    .glass-card-dark {
+      background: rgba(255, 255, 255, 0.06);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      box-shadow:
+        0 20px 44px -24px rgba(0, 0, 0, 0.45),
+        inset 0 1px 0 rgba(255, 255, 255, 0.18);
+      transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.3s ease;
+    }
 
-  .nav-item {
-    width: 96px;
-    height: 68px;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    gap: 6px;
-    color: rgba(255, 255, 255, 0.86);
-    font-size: 13px;
-    font-weight: 500;
-    letter-spacing: -0.01em;
-    pointer-events: none;
-    transition: color 0.2s ease;
-  }
+    .glass-card-dark:hover {
+      transform: translateY(-3px);
+      border-color: rgba(242, 193, 102, 0.34);
+    }
 
-  .nav-item svg {
-    width: 22px;
-    height: 22px;
-    stroke: currentColor;
-    stroke-width: 1.85;
-    fill: none;
-    stroke-linecap: round;
-    stroke-linejoin: round;
-  }
+    /* Scroll progress hairline under header */
+    .scroll-progress-track {
+      position: relative;
+      height: 2px;
+      width: 100%;
+      background: rgba(18, 55, 58, 0.06);
+      overflow: hidden;
+    }
+    .scroll-progress-bar {
+      height: 100%;
+      width: 100%;
+      transform-origin: left center;
+      transform: scaleX(0);
+      background: linear-gradient(90deg, #12373A 0%, #E49E26 100%);
+      will-change: transform;
+    }
 
-  .nav-item.active {
-    color: #ffffff;
-  }
+    /* Soundwave ring animation for Bloompod Device */
+    @keyframes pulseRing {
+      0% { transform: translate(-50%, -50%) scale(0.88); opacity: 0.55; }
+      70% { transform: translate(-50%, -50%) scale(1.22); opacity: 0; }
+      100% { transform: translate(-50%, -50%) scale(1.22); opacity: 0; }
+    }
+    .wave-ring {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      border-radius: 9999px;
+      border: 1.5px solid rgba(200, 138, 46, 0.35);
+      pointer-events: none;
+      animation: pulseRing 4.2s ease-out infinite;
+    }
+    .wave-ring.r2 {
+      animation-delay: 1.4s;
+      border-color: rgba(30, 78, 82, 0.28);
+    }
+    .wave-ring.r3 {
+      animation-delay: 2.8s;
+      border-color: rgba(228, 158, 38, 0.25);
+    }
 
-  /* 1 Giọt nước thấu kính duy nhất di chuyển theo chuột & phóng to khi ấn */
-  .glass-lens {
-    position: absolute;
-    top: 50%;
-    left: 0;
-    z-index: 3;
-    border-radius: 999px;
-    pointer-events: none;
+    @keyframes floatSoft {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-10px); }
+    }
+    .float-device {
+      animation: floatSoft 6s ease-in-out infinite;
+    }
 
-    background: radial-gradient(
-      circle at 32% 24%,
-      rgba(255, 255, 255, 0.24) 0%,
-      rgba(255, 255, 255, 0.02) 56%,
-      rgba(255, 255, 255, 0.14) 100%
-    );
+    /* 3D CSS Book Mockup */
+    .book-scene {
+      perspective: 1100px;
+    }
+    .book-3d {
+      position: relative;
+      transform: rotateY(-22deg) rotateX(4deg);
+      transform-style: preserve-3d;
+      transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+      box-shadow:
+        -18px 24px 44px rgba(12, 37, 39, 0.28),
+        0 4px 12px rgba(12, 37, 39, 0.14);
+    }
+    .book-scene:hover .book-3d {
+      transform: rotateY(-10deg) rotateX(2deg) translateY(-6px);
+    }
+    .book-spine {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 28px;
+      height: 100%;
+      background: linear-gradient(90deg, #091D1F 0%, #164044 65%, #0E2B2E 100%);
+      transform-origin: left center;
+      transform: rotateY(-90deg) translateX(-28px);
+      border-radius: 4px 0 0 4px;
+    }
+    .book-pages {
+      position: absolute;
+      top: 6px;
+      right: -12px;
+      width: 14px;
+      height: calc(100% - 12px);
+      background: repeating-linear-gradient(
+        90deg,
+        #F7F3EB 0px,
+        #F7F3EB 1.5px,
+        #E6DEC9 1.5px,
+        #E6DEC9 3px
+      );
+      transform: rotateY(90deg);
+      transform-origin: left center;
+      border-radius: 0 3px 3px 0;
+    }
 
-    box-shadow:
-      0 14px 30px rgba(0, 0, 0, 0.32),
-      inset 0 1.5px 1.5px rgba(255, 255, 255, 0.9),
-      inset 0 -1.5px 1.5px rgba(255, 255, 255, 0.55),
-      inset 2px 0 2.5px rgba(105, 210, 255, 0.72),
-      inset -2px 0 2.5px rgba(255, 165, 105, 0.72);
+    /* FAQ Accordion */
+    .accordion-content {
+      display: grid;
+      grid-template-rows: 0fr;
+      transition: grid-template-rows 0.35s ease;
+    }
+    .accordion-item[data-open="true"] .accordion-content {
+      grid-template-rows: 1fr;
+    }
+    .accordion-inner {
+      overflow: hidden;
+    }
+    .accordion-icon {
+      transition: transform 0.3s ease;
+    }
+    .accordion-item[data-open="true"] .accordion-icon {
+      transform: rotate(45deg);
+    }
 
-    will-change: transform, width, height;
-  }
-</style>
+    /* Scroll reveal */
+    .reveal {
+      opacity: 0;
+      transform: translateY(22px);
+      transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1), transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ============================================================
+       APPLE LIQUID GLASS SINGLE LENS DOCK (GPU-composited + WebKit safe)
+       ============================================================ */
+    .dock-wrapper {
+      position: fixed;
+      bottom: max(18px, env(safe-area-inset-bottom, 18px));
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 60;
+      display: flex;
+      justify-content: center;
+      width: auto;
+      max-width: calc(100vw - 16px);
+      pointer-events: none;
+    }
+
+    .liquid-dock {
+      pointer-events: auto;
+      position: relative;
+      padding: 8px 12px;
+      border-radius: 999px;
+      cursor: grab;
+      touch-action: none;
+      user-select: none;
+      -webkit-user-select: none;
+      -webkit-touch-callout: none;
+      -webkit-tap-highlight-color: transparent;
+
+      background: linear-gradient(
+        180deg,
+        rgba(56, 152, 255, 0.28) 0%,
+        rgba(30, 120, 235, 0.16) 52%,
+        rgba(56, 152, 255, 0.26) 100%
+      );
+      backdrop-filter: blur(12px) saturate(155%);
+      -webkit-backdrop-filter: blur(12px) saturate(155%);
+      border: 1px solid rgba(140, 200, 255, 0.42);
+
+      box-shadow:
+        0 18px 42px rgba(18, 65, 130, 0.18),
+        0 4px 12px rgba(18, 65, 130, 0.10),
+        inset 0 1px 1px rgba(210, 235, 255, 0.72),
+        inset 0 -1px 1.5px rgba(140, 200, 255, 0.36),
+        inset 1.5px 0 2px rgba(125, 211, 252, 0.38),
+        inset -1.5px 0 2px rgba(125, 211, 252, 0.32);
+    }
+
+    .liquid-dock:active {
+      cursor: grabbing;
+    }
+
+    /* ONLY items layer receives the SVG displacement lens filter */
+    .items-layer {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      align-items: center;
+      filter: url(#single-lens-filter);
+    }
+
+    /* Fallback for iOS / Safari (WebKit) where feImage + feDisplacementMap can stall or clip */
+    .items-layer.no-svg-lens {
+      filter: none !important;
+    }
+
+    .items-layer.no-svg-lens .nav-item {
+      transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), color 0.2s ease;
+    }
+
+    .items-layer.no-svg-lens .nav-item.active {
+      transform: scale(1.13) translateY(-1px);
+      color: #0C2527;
+    }
+
+    .nav-item {
+      width: 84px;
+      height: 58px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      color: rgba(12, 37, 39, 0.72);
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: -0.01em;
+      pointer-events: none;
+      transition: color 0.2s ease;
+      white-space: nowrap;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .nav-item svg {
+      width: 20px;
+      height: 20px;
+      stroke: currentColor;
+      stroke-width: 1.85;
+      fill: none;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .nav-item.active {
+      color: #0C2527;
+      font-weight: 600;
+    }
+
+    /* Fixed base dimensions; GPU-only scale + translate3d in rAF */
+    .glass-lens {
+      position: absolute;
+      top: 50%;
+      left: 0;
+      width: 82px;
+      height: 56px;
+      z-index: 3;
+      border-radius: 999px;
+      pointer-events: none;
+      transform-origin: center center;
+      contain: layout style paint;
+
+      background: radial-gradient(
+        circle at 30% 22%,
+        rgba(255, 255, 255, 0.36) 0%,
+        rgba(255, 255, 255, 0.04) 54%,
+        rgba(255, 255, 255, 0.14) 100%
+      );
+
+      backdrop-filter: blur(5px) brightness(1.08) saturate(165%);
+      -webkit-backdrop-filter: blur(5px) brightness(1.08) saturate(165%);
+
+      box-shadow:
+        0 12px 26px rgba(12, 37, 39, 0.16),
+        0 2px 6px rgba(12, 37, 39, 0.08),
+        inset 0 2px 2px rgba(255, 255, 255, 0.92),
+        inset 0 -2px 2px rgba(255, 255, 255, 0.68),
+        inset 4px 0 5px rgba(125, 211, 252, 0.85),
+        inset -4px 0 5px rgba(253, 186, 116, 0.85);
+
+      will-change: transform;
+    }
+
+    .glass-lens::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      padding: 1.25px;
+      background: linear-gradient(
+        105deg,
+        rgba(125, 211, 252, 0.92) 0%,
+        rgba(255, 255, 255, 0.88) 32%,
+        rgba(255, 255, 255, 0.25) 55%,
+        rgba(253, 186, 116, 0.92) 100%
+      );
+      -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+      -webkit-mask-composite: xor;
+      mask-composite: exclude;
+      opacity: 0.82;
+    }
+
+    .glass-lens::after {
+      content: '';
+      position: absolute;
+      inset: 2px;
+      border-radius: inherit;
+      background: linear-gradient(
+        90deg,
+        rgba(125, 211, 252, 0.22) 0%,
+        rgba(255, 255, 255, 0) 24%,
+        rgba(255, 255, 255, 0) 76%,
+        rgba(253, 186, 116, 0.22) 100%
+      );
+      opacity: 0.7;
+    }
+
+    /* Mobile GPU & sizing tuning */
+    @media (max-width: 768px) {
+      .liquid-dock {
+        backdrop-filter: blur(12px) saturate(155%);
+        -webkit-backdrop-filter: blur(12px) saturate(155%);
+        background: linear-gradient(
+          180deg,
+          rgba(56, 152, 255, 0.28) 0%,
+          rgba(30, 120, 235, 0.16) 52%,
+          rgba(56, 152, 255, 0.26) 100%
+        );
+      }
+
+      .glass-lens {
+        backdrop-filter: none;
+        -webkit-backdrop-filter: none;
+        background: radial-gradient(
+          circle at 30% 22%,
+          rgba(255, 255, 255, 0.44) 0%,
+          rgba(255, 255, 255, 0.08) 56%,
+          rgba(255, 255, 255, 0.18) 100%
+        );
+      }
+    }
+
+    @media (max-width: 480px) {
+      .liquid-dock {
+        padding: 6px 8px;
+      }
+      .nav-item {
+        width: 64px;
+        height: 52px;
+        font-size: 9.5px;
+        gap: 3px;
+      }
+      .nav-item svg {
+        width: 18px;
+        height: 18px;
+      }
+    }
+
+    /* Modal transitions */
+    .modal-backdrop {
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.28s ease;
+    }
+    .modal-backdrop.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+    .modal-panel {
+      transform: translateY(18px) scale(0.97);
+      transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .modal-backdrop.open .modal-panel {
+      transform: translateY(0) scale(1);
+    }
+  </style>
 </head>
-<body>
+<body class="selection:bg-tealdeep-800 selection:text-cream-50">
 
-  <div class="hint">Ấn giữ chuột vào thanh menu để phóng to giọt nước và kéo qua lại</div>
-
-  <!-- Bộ lọc tọa độ pixel chính xác (userSpaceOnUse) chỉ áp lên chữ & icon -->
-  <svg width="0" height="0" style="position:fixed;pointer-events:none">
+  <!-- SVG Filter for Apple Liquid Glass Single Lens (userSpaceOnUse) -->
+  <svg width="0" height="0" style="position:fixed;pointer-events:none" aria-hidden="true">
     <defs>
-      <filter id="single-lens-filter" filterUnits="userSpaceOnUse" primitiveUnits="userSpaceOnUse" x="0" y="-30" width="384" height="128" color-interpolation-filters="sRGB">
-        <feImage id="lens-map-img" x="0" y="-30" width="384" height="128" preserveAspectRatio="none" result="map" />
-        <feDisplacementMap id="lens-displace" in="SourceGraphic" in2="map" scale="16" xChannelSelector="R" yChannelSelector="G" />
+      <filter id="single-lens-filter" filterUnits="userSpaceOnUse" primitiveUnits="userSpaceOnUse" x="0" y="-30" width="420" height="118" color-interpolation-filters="sRGB">
+        <feImage id="lens-map-img" x="0" y="-30" width="420" height="118" preserveAspectRatio="none" result="map" />
+        <feDisplacementMap id="lens-displace" in="SourceGraphic" in2="map" scale="14" xChannelSelector="R" yChannelSelector="G" />
       </filter>
     </defs>
   </svg>
 
-  <nav class="liquid-dock" id="dock">
-    <div class="glass-lens" id="lens"></div>
+  <!-- 1. TOP MINIMAL HEADER -->
+  <header class="sticky top-0 z-40 border-b border-tealdeep-800/8 bg-cream-50/82 backdrop-blur-xl">
+    <div class="mx-auto flex max-w-6xl items-center justify-between px-4 py-3.5 sm:px-6 lg:px-8">
+      <!-- Brand Logo Mark -->
+      <a href="#home" class="flex items-center gap-2.5 group">
+        <div class="flex h-9 w-9 items-center justify-center rounded-2xl bg-tealdeep-800 text-amberwarm-300 shadow-sm transition-transform group-hover:scale-105">
+          <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 20c4.5 0 7-3.5 7-8 0-4.5-3.5-8-7-8-3.5 0-7 3.5-7 8 0 4.5 2.5 8 7 8z"/>
+            <path d="M9.5 12v.01"/>
+            <path d="M12 9.5v5"/>
+            <path d="M14.5 11v2"/>
+          </svg>
+        </div>
+        <div class="leading-tight">
+          <span class="block text-base font-bold tracking-tight text-tealdeep-900">Bloompod<sup class="ml-0.5 text-[10px] font-medium text-amberwarm-500">™</sup></span>
+          <span class="hidden sm:block text-[10px] uppercase tracking-[0.16em] text-tealdeep-700/70" data-i18n="brandSub">Language Readiness</span>
+        </div>
+      </a>
 
-    <div class="items-layer" id="itemsLayer">
-      <div class="nav-item" data-index="0">
-        <svg viewBox="0 0 24 24"><path d="M3 10.5L12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1v-9.5z"/></svg>
-        <span>Home</span>
-      </div>
+      <!-- Right Actions -->
+      <div class="flex items-center gap-2.5 sm:gap-4">
+        <!-- Pure UI VI / EN Preview Toggle -->
+        <button id="langToggle" type="button" aria-label="Chuyển đổi ngôn ngữ xem trước" aria-pressed="false" class="flex items-center gap-1.5 rounded-full border border-tealdeep-800/12 bg-white/75 px-3 py-1.5 text-xs font-medium text-tealdeep-800 transition hover:border-tealdeep-800/25 cursor-pointer">
+          <span id="langVi" class="font-bold text-tealdeep-900">VI</span>
+          <span class="text-tealdeep-800/30">|</span>
+          <span id="langEn" class="text-tealdeep-800/55">EN</span>
+        </button>
 
-      <div class="nav-item" data-index="1">
-        <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
-        <span>Search</span>
-      </div>
-
-      <div class="nav-item active" data-index="2">
-        <svg viewBox="0 0 24 24"><path d="M12 20.5s-7-4.5-9-9.2C1.4 7.6 4.2 4.5 7.5 4.5c2 0 3.6 1 4.5 2.5.9-1.5 2.5-2.5 4.5-2.5 3.3 0 6.1 3.1 4.5 6.8-2 4.7-9 9.2-9 9.2z"/></svg>
-        <span>Save</span>
-      </div>
-
-      <div class="nav-item" data-index="3">
-        <svg viewBox="0 0 24 24"><polygon points="12 3 21 8 12 13 3 8 12 3"/><polyline points="3 12.5 12 17.5 21 12.5"/><polyline points="3 17 12 22 21 17"/></svg>
-        <span>Library</span>
+        <!-- Compact CTA -->
+        <a href="#product" class="rounded-full bg-tealdeep-800 px-4 py-2 text-xs font-semibold text-cream-50 shadow-sm transition hover:bg-tealdeep-700 active:scale-95 sm:px-5 sm:text-sm" data-i18n="headerCta">
+          Đặt mua Bloompod
+        </a>
       </div>
     </div>
-  </nav>
 
-<script>
-  const dock = document.getElementById('dock');
-  const itemsLayer = document.getElementById('itemsLayer');
-  const lens = document.getElementById('lens');
-  const items = [...dock.querySelectorAll('.nav-item')];
-  const filterNode = document.getElementById('single-lens-filter');
-  const mapImgNode = document.getElementById('lens-map-img');
-  const displaceNode = document.getElementById('lens-displace');
+    <!-- Smooth scroll-progress hairline -->
+    <div class="scroll-progress-track" aria-hidden="true">
+      <div id="scrollProgressBar" class="scroll-progress-bar"></div>
+    </div>
+  </header>
 
-  const mapCanvas = document.createElement('canvas');
-  const mapCtx = mapCanvas.getContext('2d');
+  <main>
+    <!-- 2. HERO SECTION (#home) -->
+    <section id="home" class="hero-ambient relative overflow-hidden pt-12 pb-20 sm:pt-16 sm:pb-24 lg:pt-20 lg:pb-28">
+      <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+        <div class="grid items-center gap-12 lg:grid-cols-12 lg:gap-10">
+          <!-- Left Editorial Copy -->
+          <div class="lg:col-span-7">
+            <div class="inline-flex items-center gap-2 rounded-full border border-amberwarm-500/25 bg-white/75 px-3.5 py-1.5 text-xs font-semibold text-tealdeep-800 shadow-sm backdrop-blur">
+              <span class="h-2 w-2 rounded-full bg-amberwarm-400"></span>
+              <span data-i18n="heroBadge">Hệ thống Language Readiness cho trẻ 0–3 tuổi</span>
+            </div>
 
-  // Tạo mẫu thấu kính lồi mượt (phóng đại & uốn cong chữ liền mạch, không làm đứt nét chữ)
-  const stampCanvas = document.createElement('canvas');
-  const stampCtx = stampCanvas.getContext('2d');
+            <h1 class="mt-6 text-3xl font-bold leading-[1.18] tracking-tight text-tealdeep-900 sm:text-4xl lg:text-[46px]">
+              <span data-i18n="heroTitleMain">Bạn không cần dạy con nói tiếng Anh sớm.</span>
+              <span class="mt-1 block font-serif font-normal italic text-tealdeep-700" data-i18n="heroTitleSub">Bạn chỉ cần cho con một nền tảng đúng.</span>
+            </h1>
 
-  function buildSmoothLensStamp(w, h) {
-    stampCanvas.width = w;
-    stampCanvas.height = h;
-    const img = stampCtx.createImageData(w, h);
-    const r = h / 2;
+            <p class="mt-6 max-w-xl text-base leading-relaxed text-ink/75 sm:text-lg" data-i18n="heroDesc">
+              Language Readiness là giai đoạn não bộ hình thành sự quen thuộc với ngôn ngữ thông qua lắng nghe — trước khi lời nói xuất hiện. Bloompod được thiết kế cho 3 năm đầu đời của trẻ.
+            </p>
 
-    for (let y = 0; y < h; y++) {
-      for (let x = 0; x < w; x++) {
-        // Khoảng cách chuẩn hóa trong hình viên thuốc (0 ở tâm -> 1 ở mép)
-        const cx = Math.max(r, Math.min(w - r, x));
-        const dx = x - cx;
-        const dy = y - r;
-        const dist = Math.hypot(dx, dy);
-        const t = dist / r; // 0 = tâm giọt nước, 1 = viền giọt nước
+            <!-- Dual CTAs -->
+            <div class="mt-8 flex flex-col gap-3.5 sm:flex-row sm:items-center">
+              <a href="#product" class="inline-flex items-center justify-center gap-2 rounded-full bg-tealdeep-800 px-7 py-3.5 text-sm font-semibold text-cream-50 shadow-lg shadow-tealdeep-900/15 transition hover:bg-tealdeep-700 active:scale-[0.98]">
+                <span data-i18n="heroPrimaryCta">Đặt mua Bloompod</span>
+                <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+              </a>
 
-        let nx = 0, ny = 0, alpha = 0;
+              <button type="button" data-open-modal="bookModal" class="inline-flex items-center justify-center gap-2 rounded-full border border-tealdeep-800/18 bg-white/80 px-6 py-3.5 text-sm font-semibold text-tealdeep-900 backdrop-blur transition hover:border-tealdeep-800/35 hover:bg-white active:scale-[0.98] cursor-pointer">
+                <svg class="h-4 w-4 text-amberwarm-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+                <span data-i18n="heroSecondaryCta">Tải Sách Language Readiness</span>
+              </button>
+            </div>
 
-        if (t < 1) {
-          // Làm mờ biên cực mịn để chữ đi qua viền không bị gãy khúc
-          alpha = Math.min(1, (1 - t) * 8);
+            <!-- Subtle trust note -->
+            <div class="mt-8 flex flex-wrap items-center gap-x-6 gap-y-2 text-xs text-tealdeep-800/65">
+              <span class="flex items-center gap-1.5">
+                <svg class="h-4 w-4 text-amberwarm-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+                100% không màn hình
+              </span>
+              <span class="flex items-center gap-1.5">
+                <svg class="h-4 w-4 text-amberwarm-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+                Thiết kế cho 0–3 tuổi
+              </span>
+              <span class="flex items-center gap-1.5">
+                <svg class="h-4 w-4 text-amberwarm-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+                Nội dung 3 giai đoạn
+              </span>
+            </div>
+          </div>
 
-          // Đường cong thấu kính lồi hình chuông (Bell curve):
-          // Phóng đại ở giữa và uốn cong mềm ở gần viền, về 0 tại đúng mép
-          const bell = Math.sin(t * Math.PI);
-          const dirX = dist > 0 ? dx / dist : 0;
-          const dirY = dist > 0 ? dy / dist : 0;
+          <!-- Right Visual: CSS-crafted Bloompod Audio Device -->
+          <div class="relative flex items-center justify-center lg:col-span-5">
+            <div class="relative flex h-[340px] w-[340px] items-center justify-center sm:h-[400px] sm:w-[400px]">
+              <div class="wave-ring h-[250px] w-[250px] sm:h-[300px] sm:w-[300px]"></div>
+              <div class="wave-ring r2 h-[290px] w-[290px] sm:h-[350px] sm:w-[350px]"></div>
+              <div class="wave-ring r3 h-[330px] w-[330px] sm:h-[395px] sm:w-[395px]"></div>
 
-          // Hướng vector ra ngoài để feDisplacementMap lấy pixel gần tâm hơn -> tạo hiệu ứng phóng to (magnify)
-          nx = dirX * bell * 0.75;
-          ny = dirY * bell * 0.75;
+              <div class="absolute h-64 w-64 rounded-full bg-amberwarm-400/20 blur-3xl"></div>
+
+              <div class="float-device relative z-10 flex h-64 w-56 flex-col items-center justify-between rounded-[48px] border border-white/80 bg-gradient-to-b from-[#FFFFFF] via-[#F5F1E9] to-[#E6DEC9] p-6 shadow-[0_32px_64px_-20px_rgba(12,37,39,0.28),inset_0_2px_4px_rgba(255,255,255,0.95)] sm:h-72 sm:w-64">
+                <div class="flex w-full items-center justify-between px-2">
+                  <span class="h-2 w-2 rounded-full bg-amberwarm-400 shadow-[0_0_8px_rgba(228,158,38,0.8)]"></span>
+                  <span class="text-[10px] font-semibold tracking-[0.22em] text-tealdeep-800/45 uppercase">Bloompod</span>
+                  <span class="h-2 w-2 rounded-full bg-tealdeep-700/25"></span>
+                </div>
+
+                <div class="relative flex h-32 w-32 items-center justify-center rounded-full bg-gradient-to-br from-[#EDE6D8] to-[#DFD5C2] shadow-[inset_0_4px_12px_rgba(18,55,58,0.12),0_1px_0_rgba(255,255,255,0.9)] sm:h-36 sm:w-36">
+                  <div class="flex h-24 w-24 items-center justify-center rounded-full border border-tealdeep-800/10 bg-tealdeep-800 shadow-inner">
+                    <div class="flex items-center gap-1.5">
+                      <span class="h-4 w-1 rounded-full bg-amberwarm-300/70"></span>
+                      <span class="h-7 w-1 rounded-full bg-amberwarm-300"></span>
+                      <span class="h-10 w-1 rounded-full bg-cream-50"></span>
+                      <span class="h-6 w-1 rounded-full bg-amberwarm-300"></span>
+                      <span class="h-3.5 w-1 rounded-full bg-amberwarm-300/70"></span>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="flex items-center gap-5">
+                  <span class="flex h-7 w-7 items-center justify-center rounded-full bg-white/80 text-tealdeep-800/60 shadow-sm">
+                    <svg class="h-3 w-3" viewBox="0 0 24 24" fill="currentColor"><path d="M18 6v12l-9-6 9-6zM6 6h2v12H6z"/></svg>
+                  </span>
+                  <span class="flex h-9 w-9 items-center justify-center rounded-full bg-amberwarm-400 text-tealdeep-900 shadow-md shadow-amberwarm-500/25">
+                    <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+                  </span>
+                  <span class="flex h-7 w-7 items-center justify-center rounded-full bg-white/80 text-tealdeep-800/60 shadow-sm">
+                    <svg class="h-3 w-3" viewBox="0 0 24 24" fill="currentColor"><path d="M6 6v12l9-6-9-6zm10 0h2v12h-2z"/></svg>
+                  </span>
+                </div>
+              </div>
+
+              <div class="glass-card absolute -bottom-2 -left-2 z-20 rounded-2xl px-3.5 py-2.5 sm:left-0">
+                <p class="text-[10px] font-semibold uppercase tracking-wider text-tealdeep-700/70">Giai đoạn vàng</p>
+                <p class="text-sm font-bold text-tealdeep-900">0–3 Tuổi • Screen-free</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. CORE INSIGHT SECTION -->
+    <section class="py-20 sm:py-24">
+      <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+        <div class="reveal mx-auto max-w-3xl text-center">
+          <p class="text-xs font-semibold uppercase tracking-[0.18em] text-amberwarm-500">Nguyên lý cốt lõi</p>
+          <h2 class="mt-3 text-2xl font-bold leading-snug text-tealdeep-900 sm:text-3xl lg:text-4xl">
+            <span data-i18n="insightTitleMain">Ngôn ngữ không bắt đầu từ lời nói.</span>
+            <span class="block font-serif font-normal italic text-tealdeep-700" data-i18n="insightTitleSub">Nó bắt đầu từ việc lắng nghe.</span>
+          </h2>
+        </div>
+
+        <div class="mt-14 grid gap-6 md:grid-cols-3">
+          <div class="reveal glass-card rounded-3xl p-7 hover:-translate-y-1">
+            <div class="flex h-12 w-12 items-center justify-center rounded-2xl bg-tealdeep-800/8 text-tealdeep-800">
+              <svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12h2l3-7 4 14 3-9 2 4 2-2h4"/></svg>
+            </div>
+            <h3 class="mt-5 text-lg font-bold text-tealdeep-900">Nhịp điệu <span class="font-serif font-normal italic text-tealdeep-700/75">(Rhythm)</span></h3>
+            <p class="mt-2.5 text-sm leading-relaxed text-ink/75">
+              Trẻ nhận diện dòng chảy tự nhiên của câu nói tiếng Anh thông qua trọng âm và khoảng nghỉ lặp lại đều đặn mỗi ngày.
+            </p>
+          </div>
+
+          <div class="reveal glass-card rounded-3xl p-7 hover:-translate-y-1">
+            <div class="flex h-12 w-12 items-center justify-center rounded-2xl bg-amberwarm-400/18 text-amberwarm-600">
+              <svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
+            </div>
+            <h3 class="mt-5 text-lg font-bold text-tealdeep-900">Âm sắc <span class="font-serif font-normal italic text-tealdeep-700/75">(Tone)</span></h3>
+            <p class="mt-2.5 text-sm leading-relaxed text-ink/75">
+              Sự nhạy bén với các âm vị đặc trưng giúp não bộ lưu trữ "bản đồ âm thanh" chuẩn xác trước khi trẻ bắt đầu phát âm.
+            </p>
+          </div>
+
+          <div class="reveal glass-card rounded-3xl p-7 hover:-translate-y-1">
+            <div class="flex h-12 w-12 items-center justify-center rounded-2xl bg-tealdeep-800/8 text-tealdeep-800">
+              <svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>
+            </div>
+            <h3 class="mt-5 text-lg font-bold text-tealdeep-900">Cấu trúc <span class="font-serif font-normal italic text-tealdeep-700/75">(Structure)</span></h3>
+            <p class="mt-2.5 text-sm leading-relaxed text-ink/75">
+              Tiếp xúc có trình tự từ âm thanh đơn giản đến cụm từ và câu chuyện ngắn giúp trẻ hình thành trực giác ngôn ngữ tự nhiên.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. PROBLEM & COMPARISON SECTION -->
+    <section class="bg-cream-100 py-20 sm:py-24">
+      <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+        <div class="reveal mx-auto max-w-3xl text-center">
+          <h2 class="text-2xl font-bold text-tealdeep-900 sm:text-3xl lg:text-4xl">
+            Vì sao nhiều trẻ vẫn gặp khó khăn khi học tiếng Anh?
+          </h2>
+          <div class="mt-7 flex flex-wrap items-center justify-center gap-2.5">
+            <span class="rounded-full border border-tealdeep-800/12 bg-white/80 px-4 py-2 text-xs font-medium text-ink/80 sm:text-sm">Nghe không bắt được âm</span>
+            <span class="rounded-full border border-tealdeep-800/12 bg-white/80 px-4 py-2 text-xs font-medium text-ink/80 sm:text-sm">Phát âm khó sửa</span>
+            <span class="rounded-full border border-tealdeep-800/12 bg-white/80 px-4 py-2 text-xs font-medium text-ink/80 sm:text-sm">Căng thẳng khi vào lớp</span>
+            <span class="rounded-full border border-tealdeep-800/12 bg-white/80 px-4 py-2 text-xs font-medium text-ink/80 sm:text-sm">Thiếu sự quen thuộc ban đầu</span>
+          </div>
+        </div>
+
+        <div class="mt-12 grid gap-6 lg:grid-cols-2">
+          <div class="reveal rounded-3xl border border-tealdeep-800/10 bg-white/60 p-7 sm:p-8 transition hover:-translate-y-1">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-semibold uppercase tracking-wider text-ink/50">Cách thông thường</span>
+              <span class="rounded-full bg-ink/8 px-3 py-1 text-xs font-medium text-ink/60">Chưa có hệ thống</span>
+            </div>
+            <h3 class="mt-4 text-xl font-bold text-ink/85">Tiếp xúc ngẫu nhiên</h3>
+            <ul class="mt-6 space-y-3.5 text-sm text-ink/70">
+              <li class="flex items-center gap-3"><span class="h-2 w-2 rounded-full bg-ink/25"></span>Âm thanh rời rạc</li>
+              <li class="flex items-center gap-3"><span class="h-2 w-2 rounded-full bg-ink/25"></span>Thay đổi liên tục</li>
+              <li class="flex items-center gap-3"><span class="h-2 w-2 rounded-full bg-ink/25"></span>Không trình tự</li>
+              <li class="flex items-center gap-3"><span class="h-2 w-2 rounded-full bg-ink/25"></span>Nội dung phân mảnh</li>
+            </ul>
+          </div>
+
+          <div class="reveal dark-ambient rounded-3xl p-7 text-cream-50 shadow-xl sm:p-8 transition hover:-translate-y-1">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-semibold uppercase tracking-wider text-amberwarm-300">Giải pháp có cấu trúc</span>
+              <span class="rounded-full bg-amberwarm-400/20 px-3 py-1 text-xs font-semibold text-amberwarm-300">Khuyến nghị 0–3 tuổi</span>
+            </div>
+            <h3 class="mt-4 text-xl font-bold text-white">Bloompod™</h3>
+            <ul class="mt-6 space-y-3.5 text-sm text-cream-100/90">
+              <li class="flex items-center gap-3">
+                <span class="flex h-5 w-5 items-center justify-center rounded-full bg-amberwarm-400 text-tealdeep-900">
+                  <svg class="h-3 w-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>
+                </span>
+                Chu kỳ lặp lại
+              </li>
+              <li class="flex items-center gap-3">
+                <span class="flex h-5 w-5 items-center justify-center rounded-full bg-amberwarm-400 text-tealdeep-900">
+                  <svg class="h-3 w-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>
+                </span>
+                Nhịp điệu ổn định
+              </li>
+              <li class="flex items-center gap-3">
+                <span class="flex h-5 w-5 items-center justify-center rounded-full bg-amberwarm-400 text-tealdeep-900">
+                  <svg class="h-3 w-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>
+                </span>
+                Thiết kế theo giai đoạn
+              </li>
+              <li class="flex items-center gap-3">
+                <span class="flex h-5 w-5 items-center justify-center rounded-full bg-amberwarm-400 text-tealdeep-900">
+                  <svg class="h-3 w-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>
+                </span>
+                Cấu trúc nhất quán
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="reveal mt-10 grid grid-cols-2 gap-4 lg:grid-cols-4">
+          <div class="glass-card rounded-2xl p-4 text-center sm:p-5 hover:-translate-y-0.5">
+            <p class="text-sm font-semibold text-tealdeep-900">Không màn hình</p>
+            <p class="mt-1 text-xs text-ink/60">Bảo vệ thị giác trẻ nhỏ</p>
+          </div>
+          <div class="glass-card rounded-2xl p-4 text-center sm:p-5 hover:-translate-y-0.5">
+            <p class="text-sm font-semibold text-tealdeep-900">Không gây quá tải thị giác</p>
+            <p class="mt-1 text-xs text-ink/60">Tập trung hoàn toàn vào âm thanh</p>
+          </div>
+          <div class="glass-card rounded-2xl p-4 text-center sm:p-5 hover:-translate-y-0.5">
+            <p class="text-sm font-semibold text-tealdeep-900">Âm thanh rõ ràng ổn định</p>
+            <p class="mt-1 text-xs text-ink/60">Âm lượng an toàn cho tai bé</p>
+          </div>
+          <div class="glass-card rounded-2xl p-4 text-center sm:p-5 hover:-translate-y-0.5">
+            <p class="text-sm font-semibold text-tealdeep-900">Pin sạc tiện lợi</p>
+            <p class="mt-1 text-xs text-ink/60">Dễ dàng mang theo mọi nơi</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. SCIENCE FOUNDATION SECTION -->
+    <section class="dark-ambient py-20 text-cream-50 sm:py-24">
+      <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+        <div class="reveal max-w-2xl">
+          <p class="text-xs font-semibold uppercase tracking-[0.18em] text-amberwarm-300">Nền tảng khoa học</p>
+          <h2 class="mt-3 text-2xl font-bold leading-snug sm:text-3xl lg:text-4xl">
+            Được xây dựng dựa trên cơ chế tiếp nhận ngôn ngữ tự nhiên của não bộ
+          </h2>
+        </div>
+
+        <div class="mt-12 grid gap-6 md:grid-cols-3">
+          <div class="reveal glass-card-dark rounded-3xl p-7">
+            <span class="text-xs font-semibold text-amberwarm-300">01</span>
+            <h3 class="mt-3 text-lg font-bold text-white">Độ nhạy âm vị</h3>
+            <p class="mt-2.5 text-sm leading-relaxed text-cream-100/75">
+              Trong 3 năm đầu, trẻ có khả năng phân biệt hầu hết các âm vị của ngôn ngữ thế giới trước khi não bộ bắt đầu tinh lọc.
+            </p>
+          </div>
+
+          <div class="reveal glass-card-dark rounded-3xl p-7">
+            <span class="text-xs font-semibold text-amberwarm-300">02</span>
+            <h3 class="mt-3 text-lg font-bold text-white">Tính linh hoạt thần kinh</h3>
+            <p class="mt-2.5 text-sm leading-relaxed text-cream-100/75">
+              Các kết nối thần kinh ngôn ngữ hình thành mạnh mẽ nhất khi trẻ được nghe âm thanh lặp lại trong môi trường thư giãn, không áp lực.
+            </p>
+          </div>
+
+          <div class="reveal glass-card-dark rounded-3xl p-7">
+            <span class="text-xs font-semibold text-amberwarm-300">03</span>
+            <h3 class="mt-3 text-lg font-bold text-white">Nhận diện mẫu âm thanh</h3>
+            <p class="mt-2.5 text-sm leading-relaxed text-cream-100/75">
+              Lắng nghe có cấu trúc giúp não bộ tự động nhận ra quy luật ngữ điệu và ranh giới từ ngữ mà không cần ghi nhớ máy móc.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. JOURNEY SECTION (#journey) -->
+    <section id="journey" class="py-20 sm:py-24">
+      <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+        <div class="reveal mx-auto max-w-3xl text-center">
+          <p class="text-xs font-semibold uppercase tracking-[0.18em] text-amberwarm-500">Lộ trình phát triển</p>
+          <h2 class="mt-3 text-2xl font-bold text-tealdeep-900 sm:text-3xl lg:text-4xl" data-i18n="journeyTitle">Hành trình Bloompod</h2>
+          <p class="mt-3 text-sm text-ink/70 sm:text-base">Bốn bước nhẹ nhàng đồng hành cùng sự sẵn sàng ngôn ngữ của con mỗi ngày.</p>
+        </div>
+
+        <div class="mt-14 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+          <div class="reveal glass-card group relative rounded-3xl p-6 hover:-translate-y-1">
+            <span class="inline-flex h-10 w-10 items-center justify-center rounded-2xl bg-tealdeep-800 text-sm font-bold text-amberwarm-300">01</span>
+            <p class="mt-4 text-xs font-semibold uppercase tracking-wider text-amberwarm-600">Phần 1</p>
+            <h3 class="mt-1 text-lg font-bold text-tealdeep-900">Làm Quen Tiếng Anh</h3>
+            <p class="mt-2 text-sm leading-relaxed text-ink/70">Bé nằm nghe âm thanh tiếng Anh</p>
+          </div>
+
+          <div class="reveal glass-card group relative rounded-3xl p-6 hover:-translate-y-1">
+            <span class="inline-flex h-10 w-10 items-center justify-center rounded-2xl bg-tealdeep-800 text-sm font-bold text-amberwarm-300">02</span>
+            <p class="mt-4 text-xs font-semibold uppercase tracking-wider text-amberwarm-600">Phần 2</p>
+            <h3 class="mt-1 text-lg font-bold text-tealdeep-900">Làm Quen Từ Vựng</h3>
+            <p class="mt-2 text-sm leading-relaxed text-ink/70">Bé chơi với thẻ từ vựng</p>
+          </div>
+
+          <div class="reveal glass-card group relative rounded-3xl p-6 hover:-translate-y-1">
+            <span class="inline-flex h-10 w-10 items-center justify-center rounded-2xl bg-tealdeep-800 text-sm font-bold text-amberwarm-300">03</span>
+            <p class="mt-4 text-xs font-semibold uppercase tracking-wider text-amberwarm-600">Phần 3</p>
+            <h3 class="mt-1 text-lg font-bold text-tealdeep-900">Làm Quen Giao Tiếp</h3>
+            <p class="mt-2 text-sm leading-relaxed text-ink/70">Bé tập nói câu đơn giản</p>
+          </div>
+
+          <div class="reveal glass-card group relative rounded-3xl p-6 hover:-translate-y-1">
+            <span class="inline-flex h-10 w-10 items-center justify-center rounded-2xl bg-tealdeep-800 text-sm font-bold text-amberwarm-300">04</span>
+            <p class="mt-4 text-xs font-semibold uppercase tracking-wider text-amberwarm-600">Phần 4</p>
+            <h3 class="mt-1 text-lg font-bold text-tealdeep-900">Làm Quen Câu Chuyện</h3>
+            <p class="mt-2 text-sm leading-relaxed text-ink/70">Bé nghe kể chuyện tiếng Anh</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. FREE BOOK SECTION (#book) -->
+    <section id="book" class="bg-cream-100 py-20 sm:py-24">
+      <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+        <div class="reveal glass-card overflow-hidden rounded-[36px] p-8 sm:p-12 lg:p-14">
+          <div class="grid items-center gap-10 lg:grid-cols-12">
+            <div class="flex justify-center lg:col-span-5">
+              <div class="book-scene">
+                <div class="book-3d flex h-72 w-52 flex-col justify-between rounded-r-xl rounded-l-sm bg-gradient-to-br from-tealdeep-800 via-tealdeep-900 to-[#091D1F] p-6 text-cream-50 sm:h-80 sm:w-56">
+                  <div class="book-spine"></div>
+                  <div class="book-pages"></div>
+                  <div>
+                    <p class="text-[10px] font-semibold uppercase tracking-[0.2em] text-amberwarm-300">Bloompod™ Guide</p>
+                    <div class="mt-3 h-px w-10 bg-amberwarm-400/60"></div>
+                  </div>
+                  <div>
+                    <h3 class="font-serif text-2xl font-medium italic leading-tight text-white">Language Readiness</h3>
+                    <p class="mt-2 text-[11px] leading-relaxed text-cream-100/70">Cẩm nang dành cho cha mẹ có con từ 0–3 tuổi</p>
+                  </div>
+                  <div class="flex items-center justify-between text-[10px] text-cream-100/50">
+                    <span>Ấn bản 2026</span>
+                    <span>E-Book</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="lg:col-span-7">
+              <p class="text-xs font-semibold uppercase tracking-[0.18em] text-amberwarm-500">Tài liệu miễn phí</p>
+              <h2 class="mt-3 text-2xl font-bold leading-snug text-tealdeep-900 sm:text-3xl lg:text-4xl">
+                Muốn hiểu sâu hơn về nền tảng Language Readiness?
+              </h2>
+              <p class="mt-4 max-w-xl text-sm leading-relaxed text-ink/75 sm:text-base">
+                Nhận ngay cẩm nang khoa học ngắn gọn, dễ hiểu giúp ba mẹ xây dựng môi trường lắng nghe tiếng Anh tự nhiên tại nhà mà không gây áp lực cho bé.
+              </p>
+              <button type="button" data-open-modal="bookModal" class="mt-7 inline-flex items-center gap-2 rounded-full bg-tealdeep-800 px-7 py-3.5 text-sm font-semibold text-cream-50 shadow-lg shadow-tealdeep-900/15 transition hover:bg-tealdeep-700 active:scale-[0.98] cursor-pointer">
+                <svg class="h-4 w-4 text-amberwarm-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                <span data-i18n="bookCta">Tải miễn phí sách Language Readiness</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. 3-YEAR BRAIN WINDOW SECTION -->
+    <section class="py-20 sm:py-24">
+      <div class="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
+        <div class="reveal text-center">
+          <p class="text-xs font-semibold uppercase tracking-[0.18em] text-amberwarm-500">Cửa sổ vàng ngôn ngữ</p>
+          <h2 class="mt-3 text-2xl font-bold text-tealdeep-900 sm:text-3xl lg:text-4xl">Vì sao lại là 3 năm đầu đời?</h2>
+        </div>
+
+        <div class="reveal mt-12 grid gap-6 md:grid-cols-2">
+          <div class="glass-card rounded-3xl p-7 hover:-translate-y-1">
+            <div class="flex items-center justify-between">
+              <h3 class="text-lg font-bold text-tealdeep-900">Ba năm đầu đời</h3>
+              <span class="rounded-full bg-amberwarm-400/20 px-3 py-1 text-xs font-semibold text-amberwarm-600">Tối ưu nhất</span>
+            </div>
+            <p class="mt-2 text-sm text-ink/70">Hình thành dễ dàng</p>
+            <div class="mt-6 h-4 w-full overflow-hidden rounded-full bg-tealdeep-800/10">
+              <div class="h-full w-[92%] rounded-full bg-gradient-to-r from-tealdeep-700 to-amberwarm-400"></div>
+            </div>
+          </div>
+
+          <div class="glass-card rounded-3xl p-7 opacity-90 hover:-translate-y-1">
+            <div class="flex items-center justify-between">
+              <h3 class="text-lg font-bold text-ink/80">Sau ba năm tuổi</h3>
+              <span class="rounded-full bg-ink/8 px-3 py-1 text-xs font-medium text-ink/60">Cần nỗ lực hơn</span>
+            </div>
+            <p class="mt-2 text-sm text-ink/65">Khả năng hình thành tự nhiên giảm dần theo thời gian</p>
+            <div class="mt-6 h-4 w-full overflow-hidden rounded-full bg-ink/10">
+              <div class="h-full w-[42%] rounded-full bg-gradient-to-r from-tealdeep-700/60 to-tealdeep-700/30"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 9. PRODUCT & PRICING SECTION (#product) -->
+    <section id="product" class="bg-cream-100 py-20 sm:py-24">
+      <div class="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
+        <div class="reveal overflow-hidden rounded-[36px] border border-tealdeep-800/10 bg-white/85 p-8 shadow-xl shadow-tealdeep-900/5 backdrop-blur sm:p-12">
+          <div class="grid items-center gap-10 lg:grid-cols-12">
+            <div class="lg:col-span-7">
+              <p class="text-xs font-semibold uppercase tracking-[0.18em] text-amberwarm-500">Sản phẩm chính thức</p>
+              <h2 class="mt-2 text-3xl font-bold text-tealdeep-900 sm:text-4xl">Bộ Bloompod</h2>
+              <p class="mt-3 text-sm text-ink/70 sm:text-base">Trọn bộ giải pháp xây dựng nền tảng Language Readiness tại nhà cho bé 0–3 tuổi.</p>
+
+              <ul class="mt-7 space-y-3.5 text-sm font-medium text-tealdeep-900">
+                <li class="flex items-center gap-3">
+                  <span class="flex h-6 w-6 items-center justify-center rounded-full bg-tealdeep-800/10 text-tealdeep-800">
+                    <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+                  </span>
+                  Thiết bị Bloompod
+                </li>
+                <li class="flex items-center gap-3">
+                  <span class="flex h-6 w-6 items-center justify-center rounded-full bg-tealdeep-800/10 text-tealdeep-800">
+                    <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+                  </span>
+                  Hệ thống nội dung 3 giai đoạn
+                </li>
+                <li class="flex items-center gap-3">
+                  <span class="flex h-6 w-6 items-center justify-center rounded-full bg-tealdeep-800/10 text-tealdeep-800">
+                    <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+                  </span>
+                  Bộ thẻ hình ảnh hỗ trợ nghe
+                </li>
+              </ul>
+
+              <div class="mt-7 flex flex-wrap gap-2.5 text-xs font-medium text-tealdeep-800">
+                <span class="rounded-full bg-tealdeep-800/8 px-3.5 py-1.5">Miễn phí giao hàng toàn quốc</span>
+                <span class="rounded-full bg-amberwarm-400/20 px-3.5 py-1.5 text-amberwarm-600">Đổi trả trong 7 ngày</span>
+              </div>
+            </div>
+
+            <div class="dark-ambient rounded-3xl p-7 text-center text-cream-50 lg:col-span-5">
+              <p class="text-xs font-semibold uppercase tracking-wider text-amberwarm-300">Giá ưu đãi ra mắt</p>
+              <p class="mt-4 text-sm text-cream-100/60">Giá niêm yết <span class="line-through">1.950.000 VNĐ</span></p>
+              <p class="mt-1 text-3xl font-bold tracking-tight text-white sm:text-4xl">1.650.000 <span class="text-base font-medium text-amberwarm-300">VNĐ</span></p>
+
+              <button type="button" data-open-modal="orderModal" class="mt-7 w-full rounded-full bg-amberwarm-400 px-6 py-3.5 text-sm font-bold text-tealdeep-900 shadow-lg transition hover:bg-amberwarm-300 active:scale-[0.98] cursor-pointer" data-i18n="orderCta">
+                Đặt mua ngay
+              </button>
+              <p class="mt-3 text-[11px] text-cream-100/60">Thanh toán khi nhận hàng hoặc chuyển khoản</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 10. TESTIMONIALS SECTION -->
+    <section class="py-20 sm:py-24">
+      <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+        <div class="reveal text-center">
+          <p class="text-xs font-semibold uppercase tracking-[0.18em] text-amberwarm-500">Phản hồi từ phụ huynh</p>
+          <h2 class="mt-3 text-2xl font-bold text-tealdeep-900 sm:text-3xl lg:text-4xl">Ba mẹ nói gì về Bloompod™</h2>
+        </div>
+
+        <div class="mt-12 grid gap-6 md:grid-cols-3">
+          <div class="reveal glass-card rounded-3xl p-7 hover:-translate-y-1">
+            <p class="font-serif text-base italic leading-relaxed text-ink/80">
+              “Trước đây mình cứ mở video cho con nhưng rất lo hại mắt. Từ khi có Bloompod, con tự giác bật nghe mỗi buổi sáng rất nhẹ nhàng.”
+            </p>
+            <div class="mt-6 flex items-center gap-3">
+              <div class="flex h-9 w-9 items-center justify-center rounded-full bg-tealdeep-800 text-xs font-bold text-amberwarm-300">M</div>
+              <div>
+                <p class="text-sm font-bold text-tealdeep-900">Mẹ bé 28 tháng</p>
+                <p class="text-xs text-ink/55">TP. Hồ Chí Minh</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="reveal glass-card rounded-3xl p-7 hover:-translate-y-1">
+            <p class="font-serif text-base italic leading-relaxed text-ink/80">
+              “Điều mình thích nhất là không bị áp lực phải dạy con nói. Con cứ nghe lặp lại tự nhiên và dần quen với ngữ điệu tiếng Anh.”
+            </p>
+            <div class="mt-6 flex items-center gap-3">
+              <div class="flex h-9 w-9 items-center justify-center rounded-full bg-amberwarm-400 text-xs font-bold text-tealdeep-900">M</div>
+              <div>
+                <p class="text-sm font-bold text-tealdeep-900">Mẹ bé 18 tháng</p>
+                <p class="text-xs text-ink/55">Hà Nội</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="reveal glass-card rounded-3xl p-7 hover:-translate-y-1">
+            <p class="font-serif text-base italic leading-relaxed text-ink/80">
+              “Bộ thẻ hình ảnh đi kèm rất vừa tay, âm thanh loa ấm và rõ. Một khoản đầu tư cực kỳ xứng đáng cho 3 năm đầu đời của bé.”
+            </p>
+            <div class="mt-6 flex items-center gap-3">
+              <div class="flex h-9 w-9 items-center justify-center rounded-full bg-tealdeep-700 text-xs font-bold text-cream-50">M</div>
+              <div>
+                <p class="text-sm font-bold text-tealdeep-900">Mẹ bé 2 tuổi</p>
+                <p class="text-xs text-ink/55">Đà Nẵng</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 11. FAQ SECTION (#faq) -->
+    <section id="faq" class="bg-cream-100 py-20 sm:py-24">
+      <div class="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8">
+        <div class="reveal text-center">
+          <p class="text-xs font-semibold uppercase tracking-[0.18em] text-amberwarm-500">Hỗ trợ phụ huynh</p>
+          <h2 class="mt-3 text-2xl font-bold text-tealdeep-900 sm:text-3xl" data-i18n="faqTitle">Câu hỏi thường gặp</h2>
+        </div>
+
+        <div class="mt-10 space-y-4">
+          <div class="accordion-item reveal glass-card rounded-2xl" data-open="true">
+            <button type="button" class="accordion-trigger flex w-full items-center justify-between gap-4 px-6 py-5 text-left cursor-pointer" aria-expanded="true">
+              <span class="text-sm font-semibold text-tealdeep-900 sm:text-base">Có cần mở Bloompod cả ngày không?</span>
+              <span class="accordion-icon flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-tealdeep-800/8 text-tealdeep-800 text-lg leading-none">+</span>
+            </button>
+            <div class="accordion-content">
+              <div class="accordion-inner px-6 pb-5 text-sm leading-relaxed text-ink/75">
+                Không cần. Ba mẹ chỉ cần mở theo những khung giờ sinh hoạt cố định (như lúc bé chơi nhẹ, trước khi ngủ) khoảng 20–40 phút mỗi ngày để não bộ ghi nhận nhịp điệu đều đặn.
+              </div>
+            </div>
+          </div>
+
+          <div class="accordion-item reveal glass-card rounded-2xl" data-open="false">
+            <button type="button" class="accordion-trigger flex w-full items-center justify-between gap-4 px-6 py-5 text-left cursor-pointer" aria-expanded="false">
+              <span class="text-sm font-semibold text-tealdeep-900 sm:text-base">Nếu bé chưa nói hoặc không phản ứng liệu có tác dụng?</span>
+              <span class="accordion-icon flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-tealdeep-800/8 text-tealdeep-800 text-lg leading-none">+</span>
+            </button>
+            <div class="accordion-content">
+              <div class="accordion-inner px-6 pb-5 text-sm leading-relaxed text-ink/75">
+                Hoàn toàn có. Trong giai đoạn Language Readiness, não bộ bé vẫn đang tiếp thu âm thanh âm thầm dù bé chưa bật âm. Sự quen thuộc này sẽ tạo nền tảng vững chắc khi bé bước vào giai đoạn nói.
+              </div>
+            </div>
+          </div>
+
+          <div class="accordion-item reveal glass-card rounded-2xl" data-open="false">
+            <button type="button" class="accordion-trigger flex w-full items-center justify-between gap-4 px-6 py-5 text-left cursor-pointer" aria-expanded="false">
+              <span class="text-sm font-semibold text-tealdeep-900 sm:text-base">Bloompod khác gì so với video hoặc nội dung tiếng Anh thông thường?</span>
+              <span class="accordion-icon flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-tealdeep-800/8 text-tealdeep-800 text-lg leading-none">+</span>
+            </button>
+            <div class="accordion-content">
+              <div class="accordion-inner px-6 pb-5 text-sm leading-relaxed text-ink/75">
+                Bloompod 100% không màn hình để tránh quá tải thị giác, đồng thời sử dụng nội dung có cấu trúc lặp lại theo từng giai đoạn phát triển thay vì các video rời rạc, thay đổi liên tục.
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 12. FOOTER -->
+  <footer class="border-t border-tealdeep-800/10 bg-cream-50 pt-14 pb-36 sm:pb-40">
+    <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+      <div class="grid gap-8 md:grid-cols-2 lg:grid-cols-3">
+        <div>
+          <p class="text-base font-bold text-tealdeep-900">CÔNG TY TNHH GIÁO DỤC TOÀN CẦU AMPLIFY</p>
+          <p class="mt-2 text-xs text-ink/70">MST: 0318833596</p>
+        </div>
+
+        <div class="text-xs leading-relaxed text-ink/75">
+          <p class="font-semibold text-tealdeep-900">Địa chỉ</p>
+          <p class="mt-1">B2.7.04 Chung cư Lavida Plus, Phường Tân Phong, Quận 7, TP. Hồ Chí Minh, Việt Nam.</p>
+        </div>
+
+        <div class="text-xs leading-relaxed text-ink/75">
+          <p class="font-semibold text-tealdeep-900">Liên hệ</p>
+          <p class="mt-1">Email: <a href="mailto:info@bloompod.vn" class="underline hover:text-tealdeep-800">info@bloompod.vn</a></p>
+          <p class="mt-0.5">Hotline: <a href="tel:+84814433355" class="underline hover:text-tealdeep-800">+84 814 433 355</a></p>
+        </div>
+      </div>
+
+      <div class="mt-10 border-t border-tealdeep-800/8 pt-6 text-center text-xs text-ink/55">
+        © 2026 Bloompod™ Developed by Amplify Global Education.
+      </div>
+    </div>
+  </footer>
+
+  <!-- APPLE LIQUID GLASS SINGLE LENS FLOATING BOTTOM DOCK -->
+  <div class="dock-wrapper">
+    <nav class="liquid-dock" id="dock" aria-label="Điều hướng chính">
+      <div class="glass-lens" id="lens"></div>
+
+      <div class="items-layer" id="itemsLayer">
+        <div class="nav-item active" data-index="0" data-target="#home">
+          <svg viewBox="0 0 24 24"><path d="M3 10.5L12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1v-9.5z"/></svg>
+          <span data-i18n="navHome">Trang Chủ</span>
+        </div>
+
+        <div class="nav-item" data-index="1" data-target="#journey">
+          <svg viewBox="0 0 24 24"><polygon points="12 3 21 8 12 13 3 8 12 3"/><polyline points="3 12.5 12 17.5 21 12.5"/><polyline points="3 17 12 22 21 17"/></svg>
+          <span data-i18n="navJourney">Hành Trình</span>
+        </div>
+
+        <div class="nav-item" data-index="2" data-target="#book">
+          <svg viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+          <span data-i18n="navBook">Tải Sách</span>
+        </div>
+
+        <div class="nav-item" data-index="3" data-target="#product">
+          <svg viewBox="0 0 24 24"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+          <span data-i18n="navOrder">Đặt Mua</span>
+        </div>
+
+        <div class="nav-item" data-index="4" data-target="#faq">
+          <svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+          <span data-i18n="navFaq">Hỗ Trợ</span>
+        </div>
+      </div>
+    </nav>
+  </div>
+
+  <!-- MODAL 1: Free eBook Download Modal -->
+  <div id="bookModal" class="modal-backdrop fixed inset-0 z-[70] flex items-center justify-center bg-tealdeep-900/60 p-4 backdrop-blur-sm" role="dialog" aria-modal="true" aria-labelledby="bookModalTitle">
+    <div class="modal-panel relative w-full max-w-md rounded-3xl bg-cream-50 p-7 shadow-2xl">
+      <button type="button" data-close-modal aria-label="Đóng cửa sổ" class="absolute top-4 right-4 flex h-8 w-8 items-center justify-center rounded-full bg-tealdeep-800/8 text-tealdeep-900 transition hover:bg-tealdeep-800/15 cursor-pointer">✕</button>
+      <div id="bookFormState">
+        <p class="text-xs font-semibold uppercase tracking-wider text-amberwarm-500">Tài liệu miễn phí</p>
+        <h3 id="bookModalTitle" class="mt-2 text-xl font-bold text-tealdeep-900">Tải sách Language Readiness</h3>
+        <p class="mt-2 text-sm text-ink/70">Nhập email của ba mẹ để nhận bản PDF đầy đủ ngay lập tức.</p>
+        <form id="bookForm" class="mt-5 space-y-3.5">
+          <input type="email" required placeholder="ví dụ: mebe@email.com" class="w-full rounded-2xl border border-tealdeep-800/15 bg-white px-4 py-3 text-sm text-ink outline-none transition focus:border-tealdeep-700" />
+          <button type="submit" class="w-full rounded-full bg-tealdeep-800 px-6 py-3 text-sm font-semibold text-cream-50 transition hover:bg-tealdeep-700 cursor-pointer">Gửi sách cho tôi</button>
+        </form>
+      </div>
+      <div id="bookSuccessState" class="hidden py-4 text-center">
+        <div class="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-amberwarm-400/20 text-amberwarm-600">
+          <svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+        </div>
+        <h4 class="mt-4 text-lg font-bold text-tealdeep-900">Đã gửi thành công!</h4>
+        <p class="mt-1.5 text-sm text-ink/70">Ba mẹ vui lòng kiểm tra hộp thư để tải cẩm nang Language Readiness nhé.</p>
+        <button type="button" data-close-modal class="mt-5 rounded-full bg-tealdeep-800 px-6 py-2.5 text-xs font-semibold text-cream-50 cursor-pointer">Đóng lại</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL 2: Quick Order Modal -->
+  <div id="orderModal" class="modal-backdrop fixed inset-0 z-[70] flex items-center justify-center bg-tealdeep-900/60 p-4 backdrop-blur-sm" role="dialog" aria-modal="true" aria-labelledby="orderModalTitle">
+    <div class="modal-panel relative w-full max-w-md rounded-3xl bg-cream-50 p-7 shadow-2xl">
+      <button type="button" data-close-modal aria-label="Đóng cửa sổ" class="absolute top-4 right-4 flex h-8 w-8 items-center justify-center rounded-full bg-tealdeep-800/8 text-tealdeep-900 transition hover:bg-tealdeep-800/15 cursor-pointer">✕</button>
+      <div id="orderFormState">
+        <p class="text-xs font-semibold uppercase tracking-wider text-amberwarm-500">Đặt hàng nhanh</p>
+        <h3 id="orderModalTitle" class="mt-2 text-xl font-bold text-tealdeep-900">Bộ Bloompod — 1.650.000 VNĐ</h3>
+        <p class="mt-1 text-xs text-ink/60">Miễn phí giao hàng toàn quốc • Đổi trả trong 7 ngày</p>
+        <form id="orderForm" class="mt-5 space-y-3">
+          <input type="text" required placeholder="Họ và tên phụ huynh" class="w-full rounded-2xl border border-tealdeep-800/15 bg-white px-4 py-3 text-sm outline-none focus:border-tealdeep-700" />
+          <input type="tel" required placeholder="Số điện thoại liên hệ" class="w-full rounded-2xl border border-tealdeep-800/15 bg-white px-4 py-3 text-sm outline-none focus:border-tealdeep-700" />
+          <input type="text" required placeholder="Địa chỉ nhận hàng" class="w-full rounded-2xl border border-tealdeep-800/15 bg-white px-4 py-3 text-sm outline-none focus:border-tealdeep-700" />
+          <button type="submit" class="mt-2 w-full rounded-full bg-amberwarm-400 px-6 py-3 text-sm font-bold text-tealdeep-900 shadow-md transition hover:bg-amberwarm-300 cursor-pointer">Xác nhận đặt mua</button>
+        </form>
+      </div>
+      <div id="orderSuccessState" class="hidden py-4 text-center">
+        <div class="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-tealdeep-800 text-amberwarm-300">
+          <svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+        </div>
+        <h4 class="mt-4 text-lg font-bold text-tealdeep-900">Cảm ơn ba mẹ đã đặt hàng!</h4>
+        <p class="mt-1.5 text-sm text-ink/70">Đội ngũ Bloompod™ sẽ liên hệ xác nhận đơn hàng qua hotline trong thời gian sớm nhất.</p>
+        <button type="button" data-close-modal class="mt-5 rounded-full bg-tealdeep-800 px-6 py-2.5 text-xs font-semibold text-cream-50 cursor-pointer">Hoàn tất</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    /* ============================================================
+       1. APPLE LIQUID GLASS SINGLE LENS DOCK (dt physics + WebKit safe)
+       ============================================================ */
+    const dock = document.getElementById('dock');
+    const itemsLayer = document.getElementById('itemsLayer');
+    const lens = document.getElementById('lens');
+    const items = [...dock.querySelectorAll('.nav-item')];
+    const filterNode = document.getElementById('single-lens-filter');
+    const mapImgNode = document.getElementById('lens-map-img');
+    const displaceNode = document.getElementById('lens-displace');
+
+    // Detect iOS / Safari (WebKit) where feImage + feDisplacementMap can stall or clip
+    const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent) ||
+      (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+    const isSafari = /^((?!chrome|android).)*safari/i.test(navigator.userAgent);
+    const useSvgLens = !(isIOS || isSafari);
+
+    if (!useSvgLens) {
+      itemsLayer.classList.add('no-svg-lens');
+    }
+
+    const mapCanvas = document.createElement('canvas');
+    const mapCtx = mapCanvas.getContext('2d');
+    const stampCanvas = document.createElement('canvas');
+    const stampCtx = stampCanvas.getContext('2d');
+
+    function buildSmoothLensStamp(w, h) {
+      stampCanvas.width = w;
+      stampCanvas.height = h;
+      const img = stampCtx.createImageData(w, h);
+      const r = h / 2;
+
+      for (let y = 0; y < h; y++) {
+        for (let x = 0; x < w; x++) {
+          const cx = Math.max(r, Math.min(w - r, x));
+          const dx = x - cx;
+          const dy = y - r;
+          const dist = Math.hypot(dx, dy);
+          const t = dist / r;
+
+          let nx = 0, ny = 0, alpha = 0;
+          if (t < 1) {
+            alpha = Math.min(1, (1 - t) * 8);
+            const bell = Math.sin(t * Math.PI);
+            const dirX = dist > 0 ? dx / dist : 0;
+            const dirY = dist > 0 ? dy / dist : 0;
+            nx = dirX * bell * 0.75;
+            ny = dirY * bell * 0.75;
+          }
+
+          const i = (y * w + x) * 4;
+          img.data[i]     = Math.round(128 + nx * 127);
+          img.data[i + 1] = Math.round(128 + ny * 127);
+          img.data[i + 2] = 128;
+          img.data[i + 3] = Math.round(alpha * 255);
         }
+      }
+      stampCtx.putImageData(img, 0, 0);
+    }
 
-        const i = (y * w + x) * 4;
-        img.data[i]     = Math.round(128 + nx * 127);
-        img.data[i + 1] = Math.round(128 + ny * 127);
-        img.data[i + 2] = 128;
-        img.data[i + 3] = Math.round(alpha * 255);
+    let isPressed = false;
+    let activeIndex = 0;
+
+    let BASE_W = 82;
+    let BASE_H = 56;
+    let PAD_X = 12;
+    const PAD_Y = 30;
+
+    let curX = 0, targetX = 0, velX = 0;
+    let curW = BASE_W, targetW = BASE_W, velW = 0;
+    let curH = BASE_H, targetH = BASE_H, velH = 0;
+    let curScale = 7, targetScale = 7;
+
+    function getRestSize() {
+      const mobile = window.innerWidth <= 480;
+      PAD_X = mobile ? 8 : 12;
+      BASE_W = mobile ? 62 : 82;
+      BASE_H = mobile ? 50 : 56;
+      return mobile
+        ? { w: 62, h: 50, dragW: 94, dragH: 78 }
+        : { w: 82, h: 56, dragW: 118, dragH: 92 };
+    }
+
+    function getItemCenterX(index) {
+      return items[index].offsetLeft + items[index].offsetWidth / 2;
+    }
+
+    function snapToItem(index, immediate = false) {
+      activeIndex = index;
+      const sz = getRestSize();
+      targetX = getItemCenterX(index);
+      targetW = sz.w;
+      targetH = sz.h;
+      targetScale = 7;
+      items.forEach((el, idx) => el.classList.toggle('active', idx === index));
+      if (immediate) {
+        curX = targetX;
+        curW = targetW;
+        curH = targetH;
+        curScale = targetScale;
       }
     }
-    stampCtx.putImageData(img, 0, 0);
-  }
 
-  let isPressed = false;
-  let activeIndex = 2;
+    function updateFromPointer(clientX) {
+      const layerRect = itemsLayer.getBoundingClientRect();
+      const relX = clientX - layerRect.left;
+      targetX = Math.max(30, Math.min(layerRect.width - 30, relX));
 
-  // Vị trí tâm X tính theo itemsLayer
-  let curX = 0, targetX = 0, velX = 0;
-  let curW = 94, targetW = 94, velW = 0;
-  let curH = 66, targetH = 66, velH = 0;
-  let curScale = 8, targetScale = 8;
+      const sz = getRestSize();
+      targetW = sz.dragW;
+      targetH = sz.dragH;
+      targetScale = 18;
 
-  const PAD_X = 14; // Khớp padding-left của .liquid-dock
-  const PAD_Y = 30; // Vùng đệm trên/dưới cho filter khi giọt nước phình to
-
-  function getItemCenterX(index) {
-    return items[index].offsetLeft + items[index].offsetWidth / 2;
-  }
-
-  function snapToItem(index, immediate = false) {
-    activeIndex = index;
-    targetX = getItemCenterX(index);
-    targetW = 94;
-    targetH = 66;
-    targetScale = 7; // Lúc nghỉ phóng đại nhẹ cho tinh tế
-    items.forEach((el, idx) => el.classList.toggle('active', idx === index));
-    if (immediate) {
-      curX = targetX;
-      curW = targetW;
-      curH = targetH;
-      curScale = targetScale;
+      let closest = 0, minDist = Infinity;
+      items.forEach((_, idx) => {
+        const d = Math.abs(targetX - getItemCenterX(idx));
+        if (d < minDist) { minDist = d; closest = idx; }
+      });
+      activeIndex = closest;
+      items.forEach((el, idx) => el.classList.toggle('active', idx === closest));
     }
-  }
 
-  function updateFromPointer(clientX) {
-    const layerRect = itemsLayer.getBoundingClientRect();
-    const relX = clientX - layerRect.left;
-    targetX = Math.max(36, Math.min(layerRect.width - 36, relX));
-
-    // Ấn chuột -> giọt nước phình to ra (128x104) & uốn cong chữ/icon rõ rệt
-    targetW = 128;
-    targetH = 104;
-    targetScale = 19;
-
-    let closest = 0, minDist = Infinity;
-    items.forEach((_, idx) => {
-      const d = Math.abs(targetX - getItemCenterX(idx));
-      if (d < minDist) { minDist = d; closest = idx; }
+    dock.addEventListener('pointerdown', (e) => {
+      isPressed = true;
+      dock.setPointerCapture(e.pointerId);
+      updateFromPointer(e.clientX);
     });
-    activeIndex = closest;
-    items.forEach((el, idx) => el.classList.toggle('active', idx === closest));
-  }
 
-  dock.addEventListener('pointerdown', (e) => {
-    isPressed = true;
-    dock.setPointerCapture(e.pointerId);
-    updateFromPointer(e.clientX);
-  });
+    dock.addEventListener('pointermove', (e) => {
+      if (!isPressed) return;
+      updateFromPointer(e.clientX);
+    });
 
-  dock.addEventListener('pointermove', (e) => {
-    if (!isPressed) return;
-    updateFromPointer(e.clientX);
-  });
+    dock.addEventListener('touchmove', (e) => {
+      if (isPressed) e.preventDefault();
+    }, { passive: false });
 
-  const releasePointer = () => {
-    if (!isPressed) return;
-    isPressed = false;
-    snapToItem(activeIndex);
-  };
+    const releasePointer = () => {
+      if (!isPressed) return;
+      isPressed = false;
+      snapToItem(activeIndex);
+      const targetSelector = items[activeIndex]?.dataset?.target;
+      const section = targetSelector ? document.querySelector(targetSelector) : null;
+      if (section) {
+        section.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    };
 
-  dock.addEventListener('pointerup', releasePointer);
-  dock.addEventListener('pointercancel', releasePointer);
+    dock.addEventListener('pointerup', releasePointer);
+    dock.addEventListener('pointercancel', releasePointer);
 
-  function syncFilterGeometry() {
-    const w = itemsLayer.offsetWidth;
-    const h = itemsLayer.offsetHeight;
-    const totalH = h + PAD_Y * 2;
+    function syncFilterGeometry() {
+      getRestSize();
+      lens.style.width = `${BASE_W}px`;
+      lens.style.height = `${BASE_H}px`;
 
-    filterNode.setAttribute('x', 0);
-    filterNode.setAttribute('y', -PAD_Y);
-    filterNode.setAttribute('width', w);
-    filterNode.setAttribute('height', totalH);
+      if (!useSvgLens) return;
+      const w = Math.max(1, itemsLayer.offsetWidth);
+      const h = Math.max(1, itemsLayer.offsetHeight);
+      const totalH = h + PAD_Y * 2;
 
-    mapImgNode.setAttribute('x', 0);
-    mapImgNode.setAttribute('y', -PAD_Y);
-    mapImgNode.setAttribute('width', w);
-    mapImgNode.setAttribute('height', totalH);
+      filterNode.setAttribute('x', 0);
+      filterNode.setAttribute('y', -PAD_Y);
+      filterNode.setAttribute('width', w);
+      filterNode.setAttribute('height', totalH);
 
-    mapCanvas.width = w;
-    mapCanvas.height = totalH;
-  }
+      mapImgNode.setAttribute('x', 0);
+      mapImgNode.setAttribute('y', -PAD_Y);
+      mapImgNode.setAttribute('width', w);
+      mapImgNode.setAttribute('height', totalH);
 
-  function renderLensMap() {
-    const h = itemsLayer.offsetHeight;
-    mapCtx.fillStyle = 'rgb(128, 128, 128)';
-    mapCtx.fillRect(0, 0, mapCanvas.width, mapCanvas.height);
+      mapCanvas.width = w;
+      mapCanvas.height = totalH;
+    }
 
-    const drawX = curX - curW / 2;
-    const drawY = PAD_Y + h / 2 - curH / 2;
-    mapCtx.drawImage(stampCanvas, drawX, drawY, curW, curH);
+    function renderLensMap() {
+      const h = itemsLayer.offsetHeight;
+      mapCtx.fillStyle = 'rgb(128, 128, 128)';
+      mapCtx.fillRect(0, 0, mapCanvas.width, mapCanvas.height);
 
-    mapImgNode.setAttribute('href', mapCanvas.toDataURL());
-  }
+      const drawX = curX - curW / 2;
+      const drawY = PAD_Y + h / 2 - curH / 2;
+      mapCtx.drawImage(stampCanvas, drawX, drawY, curW, curH);
 
-  function animate() {
-    const stiffness = 0.22;
-    const damping = 0.72;
+      mapImgNode.setAttribute('href', mapCanvas.toDataURL());
+    }
 
-    velX = (velX + (targetX - curX) * stiffness) * damping;
-    curX += velX;
+    let lastTime = performance.now();
+    let lastX = -1, lastW = -1;
 
-    velW = (velW + (targetW - curW) * stiffness) * damping;
-    curW += velW;
+    function animate(now) {
+      const dt = Math.min((now - lastTime) / 16.67, 2.0);
+      lastTime = now;
 
-    velH = (velH + (targetH - curH) * stiffness) * damping;
-    curH += velH;
+      const stiffness = isPressed ? 0.48 : 0.28;
+      const damping = isPressed ? 0.62 : 0.72;
+      const dampPow = Math.pow(damping, dt);
 
-    curScale += (targetScale - curScale) * 0.2;
-    displaceNode.setAttribute('scale', curScale.toFixed(1));
+      velX = (velX + (targetX - curX) * stiffness * dt) * dampPow;
+      curX += velX * dt;
 
-    const stretchX = 1 + Math.min(Math.abs(velX) * 0.012, 0.18);
-    const squashY  = 1 - Math.min(Math.abs(velX) * 0.006, 0.09);
+      velW = (velW + (targetW - curW) * stiffness * dt) * dampPow;
+      curW += velW * dt;
 
-    lens.style.width = `${curW}px`;
-    lens.style.height = `${curH}px`;
-    lens.style.transform = `translate3d(${PAD_X + curX - curW / 2}px, -50%, 0) scale(${stretchX}, ${squashY})`;
+      velH = (velH + (targetH - curH) * stiffness * dt) * dampPow;
+      curH += velH * dt;
 
-    renderLensMap();
-    requestAnimationFrame(animate);
-  }
+      curScale += (targetScale - curScale) * (1 - Math.pow(0.75, dt));
 
-  window.addEventListener('resize', () => {
+      const stretchX = 1 + Math.min(Math.abs(velX) * 0.012, 0.16);
+      const squashY  = 1 - Math.min(Math.abs(velX) * 0.006, 0.08);
+      const scaleX = (curW / BASE_W) * stretchX;
+      const scaleY = (curH / BASE_H) * squashY;
+
+      lens.style.transform =
+        `translate3d(${PAD_X + curX - BASE_W / 2}px, -50%, 0) scale(${scaleX.toFixed(3)}, ${scaleY.toFixed(3)})`;
+
+      if (useSvgLens && (Math.abs(curX - lastX) > 0.2 || Math.abs(curW - lastW) > 0.2)) {
+        displaceNode.setAttribute('scale', curScale.toFixed(1));
+        renderLensMap();
+        lastX = curX;
+        lastW = curW;
+      }
+
+      requestAnimationFrame(animate);
+    }
+
+    window.addEventListener('resize', () => {
+      syncFilterGeometry();
+      snapToItem(activeIndex, true);
+    });
+
+    /* ============================================================
+       2. SCROLL PROGRESS HAIRLINE + OBSERVERS
+       ============================================================ */
+    const progressBar = document.getElementById('scrollProgressBar');
+    let scrollTicking = false;
+    window.addEventListener('scroll', () => {
+      if (scrollTicking) return;
+      scrollTicking = true;
+      requestAnimationFrame(() => {
+        const doc = document.documentElement;
+        const maxScroll = Math.max(1, doc.scrollHeight - window.innerHeight);
+        const ratio = Math.min(1, Math.max(0, window.scrollY / maxScroll));
+        progressBar.style.transform = `scaleX(${ratio.toFixed(4)})`;
+        scrollTicking = false;
+      });
+    }, { passive: true });
+
+    const sectionMap = [
+      { id: 'home', index: 0 },
+      { id: 'journey', index: 1 },
+      { id: 'book', index: 2 },
+      { id: 'product', index: 3 },
+      { id: 'faq', index: 4 },
+    ];
+
+    const sectionObserver = new IntersectionObserver((entries) => {
+      if (isPressed) return;
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          const found = sectionMap.find((s) => s.id === entry.target.id);
+          if (found) snapToItem(found.index);
+        }
+      });
+    }, { rootMargin: '-40% 0px -45% 0px', threshold: 0 });
+
+    sectionMap.forEach(({ id }) => {
+      const el = document.getElementById(id);
+      if (el) sectionObserver.observe(el);
+    });
+
+    const revealObserver = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          revealObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+
+    document.querySelectorAll('.reveal').forEach((el) => revealObserver.observe(el));
+
+    /* ============================================================
+       3. ACCORDION, MODALS (ESC + BACKDROP) & PURE VI/EN PREVIEW
+       ============================================================ */
+    document.querySelectorAll('.accordion-trigger').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const item = btn.closest('.accordion-item');
+        const nextOpen = item.getAttribute('data-open') !== 'true';
+        item.setAttribute('data-open', nextOpen ? 'true' : 'false');
+        btn.setAttribute('aria-expanded', nextOpen ? 'true' : 'false');
+      });
+    });
+
+    let lastFocusedTrigger = null;
+
+    function openModal(id) {
+      const modal = document.getElementById(id);
+      if (!modal) return;
+      lastFocusedTrigger = document.activeElement;
+      modal.classList.add('open');
+      const closeBtn = modal.querySelector('[data-close-modal]');
+      if (closeBtn) closeBtn.focus();
+    }
+
+    function closeAllModals() {
+      document.querySelectorAll('.modal-backdrop').forEach((m) => m.classList.remove('open'));
+      if (lastFocusedTrigger && typeof lastFocusedTrigger.focus === 'function') {
+        lastFocusedTrigger.focus();
+        lastFocusedTrigger = null;
+      }
+    }
+
+    document.querySelectorAll('[data-open-modal]').forEach((btn) => {
+      btn.addEventListener('click', () => openModal(btn.dataset.openModal));
+    });
+
+    document.querySelectorAll('[data-close-modal]').forEach((btn) => {
+      btn.addEventListener('click', closeAllModals);
+    });
+
+    document.querySelectorAll('.modal-backdrop').forEach((backdrop) => {
+      backdrop.addEventListener('click', (e) => {
+        if (e.target === backdrop) closeAllModals();
+      });
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') closeAllModals();
+    });
+
+    document.getElementById('bookForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      document.getElementById('bookFormState').classList.add('hidden');
+      document.getElementById('bookSuccessState').classList.remove('hidden');
+    });
+
+    document.getElementById('orderForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      document.getElementById('orderFormState').classList.add('hidden');
+      document.getElementById('orderSuccessState').classList.remove('hidden');
+    });
+
+    // Pure VI / EN UI preview toggle
+    const copyPreview = {
+      vi: {
+        brandSub: 'Language Readiness',
+        headerCta: 'Đặt mua Bloompod',
+        heroBadge: 'Hệ thống Language Readiness cho trẻ 0–3 tuổi',
+        heroTitleMain: 'Bạn không cần dạy con nói tiếng Anh sớm.',
+        heroTitleSub: 'Bạn chỉ cần cho con một nền tảng đúng.',
+        heroDesc: 'Language Readiness là giai đoạn não bộ hình thành sự quen thuộc với ngôn ngữ thông qua lắng nghe — trước khi lời nói xuất hiện. Bloompod được thiết kế cho 3 năm đầu đời của trẻ.',
+        heroPrimaryCta: 'Đặt mua Bloompod',
+        heroSecondaryCta: 'Tải Sách Language Readiness',
+        insightTitleMain: 'Ngôn ngữ không bắt đầu từ lời nói.',
+        insightTitleSub: 'Nó bắt đầu từ việc lắng nghe.',
+        journeyTitle: 'Hành trình Bloompod',
+        bookCta: 'Tải miễn phí sách Language Readiness',
+        orderCta: 'Đặt mua ngay',
+        faqTitle: 'Câu hỏi thường gặp',
+        navHome: 'Trang Chủ',
+        navJourney: 'Hành Trình',
+        navBook: 'Tải Sách',
+        navOrder: 'Đặt Mua',
+        navFaq: 'Hỗ Trợ',
+      },
+      en: {
+        brandSub: 'Language Readiness',
+        headerCta: 'Order Bloompod',
+        heroBadge: 'Language Readiness System for Ages 0–3',
+        heroTitleMain: 'You don’t need to rush early English speech.',
+        heroTitleSub: 'You just need to give them the right foundation.',
+        heroDesc: 'Language Readiness is how the brain builds familiarity through listening—before words emerge. Bloompod is crafted for a child’s first three years.',
+        heroPrimaryCta: 'Order Bloompod',
+        heroSecondaryCta: 'Download Readiness Book',
+        insightTitleMain: 'Language doesn’t start with speech.',
+        insightTitleSub: 'It starts with listening.',
+        journeyTitle: 'The Bloompod Journey',
+        bookCta: 'Download Free Readiness Book',
+        orderCta: 'Order Now',
+        faqTitle: 'Frequently Asked Questions',
+        navHome: 'Home',
+        navJourney: 'Journey',
+        navBook: 'Book',
+        navOrder: 'Order',
+        navFaq: 'FAQ',
+      },
+    };
+
+    let currentLang = 'vi';
+    const langToggle = document.getElementById('langToggle');
+    const langVi = document.getElementById('langVi');
+    const langEn = document.getElementById('langEn');
+
+    langToggle.addEventListener('click', () => {
+      currentLang = currentLang === 'vi' ? 'en' : 'vi';
+      const dict = copyPreview[currentLang];
+      document.querySelectorAll('[data-i18n]').forEach((el) => {
+        const key = el.dataset.i18n;
+        if (dict[key]) el.textContent = dict[key];
+      });
+      langToggle.setAttribute('aria-pressed', currentLang === 'en' ? 'true' : 'false');
+      langVi.className = currentLang === 'vi' ? 'font-bold text-tealdeep-900' : 'text-tealdeep-800/55';
+      langEn.className = currentLang === 'en' ? 'font-bold text-tealdeep-900' : 'text-tealdeep-800/55';
+    });
+
+    // Boot Liquid Glass Dock
+    if (useSvgLens) {
+      buildSmoothLensStamp(200, 160);
+    }
     syncFilterGeometry();
-    snapToItem(activeIndex, true);
-  });
-
-  buildSmoothLensStamp(200, 160);
-  syncFilterGeometry();
-  snapToItem(2, true);
-  animate();
-</script>
+    snapToItem(0, true);
+    requestAnimationFrame(animate);
+  </script>
 </body>
 </html>
